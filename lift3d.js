@@ -1,4 +1,4 @@
-import * as THREE from "./vendor/three.module.min.js";
+import * as THREE from "./sthira-lifts/vendor/three.module.min.js";
 
 const PAPER = 0xe9f0f3;
 const INK = 0x111c26;
