@@ -1,0 +1,3137 @@
+STHIRA LIFTS - FULL SOURCE CODE
+================================
+
+Files in this text:
+1. index.html
+2. styles.css
+3. app.js
+4. hero3d.js
+5. lift3d.js
+
+The zip also contains assets/ (photos), vendor/three.module.min.js (Three.js r170, minified), and README.md.
+
+
+
+================================================================
+FILE: index.html
+================================================================
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sthira Lifts</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23111c26'/%3E%3Crect x='10' y='8' width='44' height='5' fill='%23f0b135'/%3E%3Ctext x='32' y='47' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23f0b135'%3E4%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Installation, repair and yearly maintenance for Bengaluru apartments.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=technor@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+  <aside class="shaft" aria-label="Floor panel">
+    <output class="floor-readout" id="floor-readout" aria-hidden="true">4</output>
+    <span class="track" aria-hidden="true"></span>
+    <span class="counterweight" id="counterweight" aria-hidden="true"></span>
+    <span class="car" id="car" aria-hidden="true"></span>
+    <nav class="panel" aria-label="Floors">
+      <button type="button" class="floor-btn" data-floor="4" data-target="floor-4" aria-label="Floor 4, home" aria-pressed="true">4</button>
+      <button type="button" class="floor-btn" data-floor="3" data-target="floor-3" aria-label="Floor 3, new installation" aria-pressed="false">3</button>
+      <button type="button" class="floor-btn" data-floor="2" data-target="floor-2" aria-label="Floor 2, monthly maintenance" aria-pressed="false">2</button>
+      <button type="button" class="floor-btn" data-floor="1" data-target="floor-1" aria-label="Floor 1, breakdown help" aria-pressed="false">1</button>
+      <button type="button" class="floor-btn" data-floor="G" data-target="floor-g" aria-label="Floor G, book an inspection" aria-pressed="false">G</button>
+    </nav>
+  </aside>
+
+  <div class="page">
+    <div class="wrap">
+      <header class="nav">
+        <a class="wordmark" href="#floor-4">Sthira Lifts</a>
+        <div class="nav-menu">
+          <a class="nav-link" href="#floor-3">Services</a>
+          <a class="nav-link" href="#floor-1">Breakdowns</a>
+          <a class="btn btn-primary" href="#floor-g">Book an inspection</a>
+        </div>
+      </header>
+    </div>
+
+    <main>
+      <section class="floor hero is-current" id="floor-4" data-floor-section="4" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Lifts your residents stop complaining about.</h1>
+          <p class="hero-sentence">Installation, repair and yearly maintenance for Bengaluru apartments.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#floor-g">Book an inspection</a>
+            <a class="btn" href="tel:08000000000">Call for a breakdown</a>
+          </div>
+          <span class="hero-scroll" aria-hidden="true"></span>
+        </div>
+        <figure class="hero-media">
+          <div class="hero-frame" id="hero-frame" role="img" aria-label="A polished steel lift opens onto a warmly lit car with an amber floor display.">
+            <img class="hero-poster" src="assets/hero.webp" width="800" height="1000" alt="">
+          </div>
+          <span class="hero-level" aria-hidden="true">
+            <span class="hero-level-bar"></span>
+            <span class="hero-level-num" id="hero-level-num">04</span>
+          </span>
+        </figure>
+      </section>
+
+      <div class="wrap">
+        <section class="floor" id="floor-3" data-floor-section="3" aria-labelledby="floor-3-title">
+          <span class="floor-tag" aria-hidden="true">3</span>
+          <h2 id="floor-3-title">New lifts, fitted floor by floor</h2>
+          <ol class="steps">
+            <li>Survey the shaft.</li>
+            <li>Draw and approve.</li>
+            <li>Install the rails.</li>
+            <li>Test and hand over.</li>
+          </ol>
+        </section>
+
+        <section class="floor" id="floor-2" data-floor-section="2" aria-labelledby="floor-2-title">
+          <span class="floor-tag" aria-hidden="true">2</span>
+          <h2 id="floor-2-title">What a monthly visit checks</h2>
+          <div class="floor-two-grid">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Part</th>
+                  <th scope="col">What is done</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Doors</th>
+                  <td>Open and close tested, sensor and floor landing checked.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Brakes</th>
+                  <td>Brake pads and stopping distance checked.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ropes</th>
+                  <td>Rope wear and tension checked.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Emergency light</th>
+                  <td>Light and backup battery tested.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Alarm</th>
+                  <td>Alarm pressed and bell checked.</td>
+                </tr>
+              </tbody>
+            </table>
+            <figure class="work-media">
+              <img src="assets/work.webp" width="960" height="640" alt="A lift technician seen from behind on top of a lift car, checking steel ropes with a torch while wearing a safety harness." loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </section>
+
+        <section class="floor" id="floor-1" data-floor-section="1" aria-labelledby="floor-1-title">
+          <span class="floor-tag" aria-hidden="true">1</span>
+          <h2 id="floor-1-title">Stuck right now?</h2>
+          <div class="floor-one-grid">
+            <div class="rescue-copy">
+              <a class="phone" href="tel:08000000000">080 0000 0000</a>
+              <ol class="rescue-steps">
+                <li>Stay inside.</li>
+                <li>Press the alarm.</li>
+                <li>Call us.</li>
+              </ol>
+            </div>
+            <figure class="detail-media">
+              <img src="assets/detail.webp" width="640" height="640" alt="Close view of steel traction ropes running over a grooved pulley." loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </section>
+
+        <section class="floor" id="floor-g" data-floor-section="G" aria-labelledby="floor-g-title">
+          <span class="floor-tag" aria-hidden="true">G</span>
+          <h2 id="floor-g-title">Ask us to look at yours</h2>
+          <form class="inspection-form" id="inspection-form" novalidate>
+            <div class="fields">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="apartment">Apartment</label>
+                <input id="apartment" name="apartment" type="text" autocomplete="organization" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+              </div>
+              <div class="field">
+                <label for="lifts">Number of lifts</label>
+                <input id="lifts" name="lifts" type="number" min="1" inputmode="numeric" required>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Book an inspection</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+      </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-meta">
+        <p>Peenya, Bengaluru</p>
+        <p>Office 9 to 6, breakdowns any hour</p>
+      </div>
+      <p class="footer-credit">A demo website by <a href="https://blackman.in" target="_blank" rel="noopener">BLACKMAN, blackman.in</a>. Names, prices and details are examples.</p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=9"></script>
+  <script type="module" src="lift3d.js?v=9"></script>
+  <script type="module" src="hero3d.js?v=9"></script>
+</body>
+</html>
+
+
+================================================================
+FILE: styles.css
+================================================================
+
+:root {
+  --color-paper: oklch(95% 0.008 230);
+  --color-ink: oklch(22% 0.025 245);
+  --color-shaft: oklch(33% 0.075 245);
+  --color-shaft-ink: oklch(95% 0.008 230);
+  --color-lamp: oklch(80% 0.15 80);
+  --color-rule: oklch(80% 0.015 235);
+  --shaft-w: 152px;
+  --font-display: "Technor", "Public Sans", system-ui, sans-serif;
+  --font-text: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  font-synthesis: none;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-synthesis: none;
+}
+
+p {
+  margin: 0;
+}
+
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.shaft :focus-visible {
+  outline-color: var(--color-lamp);
+}
+
+::selection {
+  background: var(--color-lamp);
+  color: var(--color-ink);
+}
+
+/* Shaft and floor panel */
+
+.shaft {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--shaft-w);
+  padding: 24px 0;
+  background: var(--color-shaft);
+  color: var(--color-shaft-ink);
+  overflow: hidden;
+}
+
+.shaft-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.floor-readout {
+  position: absolute;
+  top: 18px;
+  left: 10px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 42px;
+  overflow: hidden;
+  border: 2px solid var(--color-rule);
+  border-radius: 2px;
+  background: var(--color-ink);
+  color: var(--color-lamp);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: absolute;
+  top: 96px;
+  right: 22px;
+  bottom: 24px;
+  width: 2px;
+  background: var(--color-rule);
+}
+
+.track::before,
+.track::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  width: 10px;
+  height: 2px;
+  background: var(--color-rule);
+}
+
+.track::before {
+  top: 0;
+}
+
+.track::after {
+  bottom: 0;
+}
+
+.counterweight {
+  display: none;
+}
+
+.car {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  z-index: 1;
+  width: 22px;
+  height: 36px;
+  background: var(--color-paper);
+  border-radius: 1px;
+  transform: translateY(0);
+  transition: transform 600ms ease-in-out;
+  will-change: transform;
+}
+
+.panel {
+  position: absolute;
+  top: 22%;
+  bottom: 14%;
+  left: 10px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+}
+
+.floor-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--color-rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-shaft-ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform 320ms var(--ease-spring), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.floor-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--color-lamp);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+}
+
+.floor-btn:hover {
+  border-color: var(--color-shaft-ink);
+  transform: scale(1.08);
+}
+
+.floor-btn:active {
+  transform: scale(0.93);
+}
+
+.floor-btn[aria-pressed="true"] {
+  border-color: var(--color-lamp);
+  background: var(--color-lamp);
+  color: var(--color-ink);
+}
+
+/* Page column */
+
+.page {
+  margin-left: var(--shaft-w);
+  padding: 0 40px;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 24px 0;
+}
+
+.wordmark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.wordmark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 3px;
+  background: var(--color-lamp);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 360ms var(--ease-out);
+}
+
+.wordmark:hover::after,
+.wordmark:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 340ms var(--ease-out);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 220ms ease, border-color 220ms ease, transform 320ms var(--ease-spring);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-ink);
+  transform: translateY(102%);
+  transition: transform 380ms var(--ease-out);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+
+.btn:active {
+  transform: translateY(2px) scale(0.985);
+}
+
+.btn-primary {
+  border-color: var(--color-lamp);
+  background: var(--color-lamp);
+  color: var(--color-ink);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Floors */
+
+.floor {
+  position: relative;
+  padding: 64px 0 80px;
+  border-top: 1px solid var(--color-rule);
+}
+
+.floor::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-ink);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease-out);
+}
+
+.floor.is-current::before {
+  transform: scaleX(1);
+}
+
+.floor-tag {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-ink);
+  border-radius: 1px;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease;
+}
+
+.floor.is-current .floor-tag {
+  border-color: var(--color-lamp);
+  background: var(--color-lamp);
+}
+
+.floor h2 {
+  max-width: 30ch;
+  margin: 20px 0 32px;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+/* Hero, floor 4 */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(360px, 37vw, 660px);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: stretch;
+  min-height: clamp(640px, calc(100svh - 100px), 860px);
+  margin-right: -40px;
+  padding: 0;
+  border-top: 0;
+}
+
+.hero::before {
+  display: none;
+}
+
+.hero-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px 0 72px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 8vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: bottom;
+  transition: transform 420ms var(--ease-out);
+}
+
+.word-inner {
+  position: relative;
+  display: inline-block;
+}
+
+.word-inner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.06em;
+  background: var(--color-lamp);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 420ms var(--ease-out);
+}
+
+.word:hover {
+  transform: translateY(-0.05em);
+}
+
+.word:hover .word-inner::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.hero-sentence {
+  max-width: 36ch;
+  margin: clamp(26px, 4vh, 44px) 0 34px;
+  padding-left: 18px;
+  border-left: 3px solid var(--color-lamp);
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-scroll {
+  position: absolute;
+  left: 0;
+  bottom: 26px;
+  width: 2px;
+  height: 52px;
+  overflow: hidden;
+  background: var(--color-rule);
+}
+
+.hero-scroll::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 20px;
+  background: var(--color-ink);
+  transform: translateY(-24px);
+}
+
+.hero-media {
+  position: relative;
+  min-width: 0;
+  min-height: 560px;
+}
+
+.hero-level {
+  position: absolute;
+  top: 56px;
+  left: -45px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 112px;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: 2px;
+  background: var(--color-ink);
+  color: var(--color-lamp);
+}
+
+.hero-level-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--color-lamp);
+}
+
+.hero-level-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-frame {
+  --px: 0;
+  --py: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px 0 0 2px;
+  background: var(--color-shaft);
+}
+
+.hero-frame .hero-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 50%;
+  transform: translate3d(calc(var(--px) * -16px), calc(var(--py) * -16px), 0) scale(1.06);
+  transition: transform 650ms var(--ease-out);
+}
+
+.hero-frame:hover .hero-poster {
+  transform: translate3d(calc(var(--px) * -16px), calc(var(--py) * -16px), 0) scale(1.095);
+}
+
+.hero-frame.tilting .hero-poster {
+  transition: transform 120ms linear;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-frame.has-hero3d .hero-poster {
+  display: none;
+}
+
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 4px;
+  background: var(--color-lamp);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-out);
+}
+
+.hero-frame:hover::after {
+  transform: scaleX(1);
+}
+
+/* Floor 3 */
+
+.steps {
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  border-top: 2px solid var(--color-ink);
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  counter-increment: step;
+  transition: transform 380ms var(--ease-out);
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--color-ink);
+  border-radius: 1px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 240ms ease, transform 380ms var(--ease-spring);
+}
+
+.steps li:hover {
+  transform: translateX(10px);
+}
+
+.steps li:hover::before {
+  background: var(--color-lamp);
+  transform: rotate(-4deg);
+}
+
+/* Floor 2 */
+
+.floor-two-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: start;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+  vertical-align: top;
+  transition: color 220ms ease;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 12px;
+}
+
+thead th {
+  padding-top: 0;
+  border-bottom: 2px solid var(--color-ink);
+  font-weight: 600;
+}
+
+tbody th {
+  position: relative;
+  width: 38%;
+  font-weight: 600;
+}
+
+tbody th::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+  background: var(--color-lamp);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 280ms var(--ease-out);
+}
+
+tbody tr:hover th,
+tbody tr:hover td {
+  color: var(--color-shaft);
+}
+
+tbody tr:hover th::before {
+  transform: scaleY(1);
+}
+
+.work-media,
+.detail-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.work-media img,
+.detail-media img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  transition: transform 800ms var(--ease-out);
+}
+
+.work-media img {
+  aspect-ratio: 3 / 2;
+}
+
+.detail-media img {
+  aspect-ratio: 1 / 1;
+}
+
+.work-media:hover img,
+.detail-media:hover img {
+  transform: scale(1.045);
+}
+
+.work-media::after,
+.detail-media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--color-lamp);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-out);
+}
+
+.work-media:hover::after,
+.detail-media:hover::after {
+  transform: scaleX(1);
+}
+
+/* Floor 1 */
+
+.floor-one-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.phone {
+  display: inline-block;
+  margin: 0 0 36px;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 10px;
+  white-space: nowrap;
+  transition: transform 320ms var(--ease-out), text-decoration-color 200ms ease;
+}
+
+.phone:hover {
+  text-decoration-color: var(--color-lamp);
+  transform: translateX(8px);
+}
+
+.phone:active {
+  transform: translateX(8px) scale(0.985);
+}
+
+.rescue-steps {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rescue;
+}
+
+.rescue-steps li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  counter-increment: rescue;
+  transition: transform 360ms var(--ease-out);
+}
+
+.rescue-steps li::before {
+  content: counter(rescue);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--color-ink);
+  border-radius: 1px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 240ms ease, transform 360ms var(--ease-spring);
+}
+
+.rescue-steps li:hover {
+  transform: translateX(8px);
+}
+
+.rescue-steps li:hover::before {
+  background: var(--color-lamp);
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+/* Floor G */
+
+.inspection-form {
+  max-width: 680px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-bottom: 28px;
+}
+
+.field {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--color-lamp);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease-out);
+  pointer-events: none;
+}
+
+.field:focus-within::after {
+  transform: scaleX(1);
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--color-ink);
+  border-radius: 2px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1rem;
+  transition: border-color 220ms ease;
+}
+
+.field input:hover {
+  border-color: var(--color-shaft);
+}
+
+.form-status {
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+/* Footer */
+
+.footer {
+  margin-left: var(--shaft-w);
+  padding: 56px 40px 36px;
+  background: var(--color-shaft);
+  color: var(--color-shaft-ink);
+}
+
+.footer-meta {
+  display: grid;
+  gap: 6px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.footer-credit {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 1rem;
+}
+
+.footer-credit a {
+  text-decoration-color: var(--color-shaft-ink);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 200ms ease;
+}
+
+.footer-credit a:hover {
+  text-decoration-color: var(--color-lamp);
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-lamp);
+}
+
+/* Counterweight on desktop */
+
+@media (min-width: 721px) {
+  .counterweight {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    z-index: 1;
+    display: block;
+    width: 22px;
+    height: 26px;
+    border: 2px solid var(--color-rule);
+    border-radius: 1px;
+    background: var(--color-shaft);
+    transform: translateY(0);
+    transition: transform 600ms ease-in-out;
+    will-change: transform;
+  }
+
+  .shaft.has-3d .track,
+  .shaft.has-3d .car,
+  .shaft.has-3d .counterweight {
+    display: none;
+  }
+}
+
+/* Tablet and narrow desktop */
+
+@media (max-width: 960px) {
+  .nav {
+    gap: 8px 14px;
+  }
+
+  .nav-menu {
+    gap: 8px 16px;
+  }
+
+  .nav .btn {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .floor-two-grid,
+  .floor-one-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    min-height: 0;
+    padding-top: 4px;
+  }
+
+  .hero-copy {
+    justify-content: flex-start;
+    padding: 0 40px 8px 0;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+
+  .hero-media {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero-level {
+    top: 20px;
+    left: 20px;
+    width: 72px;
+    height: 86px;
+  }
+
+  .hero-level-num {
+    font-size: 2rem;
+  }
+
+  .work-media {
+    max-width: 560px;
+  }
+
+  .detail-media {
+    max-width: 320px;
+  }
+}
+
+/* Phone: shaft becomes a bottom bar */
+
+@media (max-width: 720px) {
+  :root {
+    --shaft-w: 0px;
+  }
+
+  .shaft {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: calc(68px + env(safe-area-inset-bottom));
+    padding: 0 0 env(safe-area-inset-bottom);
+    flex-direction: row;
+    align-items: center;
+    background: var(--color-shaft);
+  }
+
+  .floor-readout,
+  .track,
+  .counterweight {
+    display: none;
+  }
+
+  .car {
+    top: 0;
+    right: auto;
+    left: 0;
+    width: 34px;
+    height: 4px;
+    border-radius: 0;
+    transform: translateX(0);
+  }
+
+  .panel {
+    position: relative;
+    inset: auto;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: 68px;
+    gap: 0;
+    padding: 0 8px;
+  }
+
+  .shaft-canvas {
+    display: none;
+  }
+
+  .floor-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.125rem;
+  }
+
+  .page {
+    margin-left: 0;
+    padding: 0 20px;
+  }
+
+  .nav {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px 16px;
+    padding: 8px 0 10px;
+  }
+
+  .nav-menu {
+    display: contents;
+  }
+
+  .wordmark {
+    order: 1;
+    margin-right: auto;
+    font-size: 1.4rem;
+  }
+
+  .nav-link {
+    order: 2;
+    font-size: 0.95rem;
+  }
+
+  .nav .btn {
+    display: none;
+  }
+
+  .floor {
+    padding: 44px 0 56px;
+  }
+
+  .hero {
+    margin-right: -20px;
+    gap: 20px;
+    padding: 0;
+  }
+
+  .hero-copy {
+    padding: 0 20px 2px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.75rem;
+    line-height: 0.98;
+  }
+
+  .hero-sentence {
+    margin: 18px 0 20px;
+    font-size: 1.1rem;
+    line-height: 1.45;
+  }
+
+  .hero-media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-level {
+    top: 12px;
+    left: 12px;
+    width: 60px;
+    height: 74px;
+  }
+
+  .hero-level-bar {
+    height: 4px;
+  }
+
+  .hero-level-num {
+    font-size: 1.65rem;
+  }
+
+  .floor-tag {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .floor h2 {
+    margin: 16px 0 24px;
+    font-size: 1.875rem;
+  }
+
+  .steps li {
+    gap: 14px;
+    padding: 16px 0;
+    font-size: 1.125rem;
+  }
+
+  .steps li::before {
+    width: 34px;
+    height: 34px;
+    font-size: 0.875rem;
+  }
+
+  .steps li:hover {
+    transform: translateX(6px);
+  }
+
+  .floor-two-grid,
+  .floor-one-grid {
+    gap: 28px;
+  }
+
+  th,
+  td {
+    padding: 14px 8px 14px 0;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 10px;
+  }
+
+  tbody th {
+    width: 34%;
+  }
+
+  .work-media,
+  .detail-media {
+    max-width: none;
+  }
+
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-bottom: 24px;
+    padding: 4px 0 8px;
+    font-size: 2.3rem;
+  }
+
+  .rescue-steps li {
+    gap: 14px;
+    font-size: 1.125rem;
+  }
+
+  .rescue-steps li::before {
+    width: 34px;
+    height: 34px;
+    font-size: 0.875rem;
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .field input {
+    min-height: 50px;
+  }
+
+  .inspection-form .btn {
+    width: 100%;
+  }
+
+  .footer {
+    margin-left: 0;
+    padding: 40px 20px calc(104px + env(safe-area-inset-bottom));
+  }
+
+  .footer-meta {
+    font-size: 1.05rem;
+  }
+
+  .footer-credit {
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav {
+    gap: 8px 12px;
+  }
+
+  .wordmark {
+    font-size: 1.25rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+}
+
+/* Motion */
+
+@keyframes word-up {
+  from {
+    transform: translateY(115%) rotate(2deg);
+  }
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tag-snap {
+  0% {
+    transform: translateY(-6px) scale(0.92);
+  }
+  55% {
+    transform: translateY(2px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lamp-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.82);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes readout-roll {
+  from {
+    opacity: 0.2;
+    transform: translateY(70%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word-inner {
+    animation: word-up 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(260ms + var(--w, 0) * 62ms);
+  }
+
+  .hero-sentence {
+    animation: rise-in 800ms cubic-bezier(0.16, 1, 0.3, 1) 720ms both;
+  }
+
+  .hero-actions {
+    animation: rise-in 800ms cubic-bezier(0.16, 1, 0.3, 1) 840ms both;
+  }
+
+  .hero-scroll::after {
+    animation: scroll-cue 2200ms cubic-bezier(0.65, 0, 0.35, 1) 1700ms infinite;
+  }
+
+  .hero-level-num.tick {
+    animation: readout-roll 180ms var(--ease-out);
+  }
+
+  .floor.is-current .floor-tag {
+    animation: tag-snap 460ms var(--ease-spring) both;
+  }
+
+  .floor-btn[aria-pressed="true"]::after {
+    animation: lamp-pulse 2600ms ease-out infinite;
+  }
+
+  .floor-readout.roll {
+    animation: readout-roll 420ms var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .car,
+  .counterweight,
+  .floor-btn,
+  .btn,
+  .phone,
+  .steps li,
+  .rescue-steps li,
+  .floor-tag,
+  .field input,
+  .work-media img,
+  .detail-media img {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .floor-btn:hover,
+  .floor-btn:active,
+  .steps li:hover,
+  .rescue-steps li:hover,
+  .phone:hover,
+  .word:hover {
+    transform: none;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+
+  .hero-frame,
+  .hero-frame .hero-poster,
+  .hero-frame:hover .hero-poster {
+    transform: none;
+    transition: none;
+  }
+}
+
+
+================================================================
+FILE: app.js
+================================================================
+
+(function () {
+  "use strict";
+
+  var shaft = document.querySelector(".shaft");
+  var car = document.getElementById("car");
+  var counterweight = document.getElementById("counterweight");
+  var readout = document.getElementById("floor-readout");
+  var heading = document.getElementById("hero-title");
+  var heroMedia = document.querySelector(".hero-media");
+  var heroFrame = document.querySelector(".hero-frame");
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".floor-btn"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("[data-floor-section]"));
+  var form = document.getElementById("inspection-form");
+  var status = document.getElementById("form-status");
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mobileQuery = window.matchMedia("(max-width: 720px)");
+  var activeFloor = "4";
+  var activated = false;
+  var spyLockedUntil = 0;
+
+  function reducedMotion() {
+    return motionQuery.matches;
+  }
+
+  function markPressed(floor) {
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.floor === floor));
+    });
+  }
+
+  function markCurrent(floor) {
+    sections.forEach(function (section) {
+      section.classList.toggle("is-current", section.dataset.floorSection === floor);
+    });
+  }
+
+  function updateReadout(floor) {
+    if (!readout || readout.textContent === floor) return;
+    readout.textContent = floor;
+    readout.classList.remove("roll");
+    if (!reducedMotion()) {
+      void readout.offsetWidth;
+      readout.classList.add("roll");
+    }
+  }
+
+  function moveCar() {
+    if (!shaft || !car) return;
+    var activeButton = buttons.filter(function (button) {
+      return button.dataset.floor === activeFloor;
+    })[0];
+    if (!activeButton) return;
+
+    var shaftRect = shaft.getBoundingClientRect();
+    var buttonRect = activeButton.getBoundingClientRect();
+
+    if (mobileQuery.matches) {
+      var x = buttonRect.left - shaftRect.left + buttonRect.width / 2 - car.offsetWidth / 2;
+      car.style.transform = "translateX(" + Math.round(x) + "px)";
+      return;
+    }
+
+    var centerY = buttonRect.top - shaftRect.top + buttonRect.height / 2;
+    var y = centerY - car.offsetHeight / 2;
+    car.style.transform = "translateY(" + Math.round(y) + "px)";
+
+    if (counterweight && buttons.length > 1) {
+      var first = buttons[0].getBoundingClientRect();
+      var last = buttons[buttons.length - 1].getBoundingClientRect();
+      var firstCenter = first.top - shaftRect.top + first.height / 2;
+      var lastCenter = last.top - shaftRect.top + last.height / 2;
+      var mirror = firstCenter + lastCenter - centerY;
+      counterweight.style.transform = "translateY(" + Math.round(mirror - counterweight.offsetHeight / 2) + "px)";
+    }
+  }
+
+  function activate(floor) {
+    if (floor === activeFloor && activated) return;
+    var previous = activated ? activeFloor : null;
+    activeFloor = floor;
+    activated = true;
+    markPressed(floor);
+    markCurrent(floor);
+    if (previous !== null) updateReadout(floor);
+    moveCar();
+    window.dispatchEvent(new CustomEvent("sthira:floor", {
+      detail: { floor: floor, previous: previous }
+    }));
+  }
+
+  function splitHeading(element) {
+    if (!element || element.dataset.split === "1") return;
+    var words = element.textContent.trim().split(/\s+/);
+    if (words.length < 2) return;
+    element.textContent = "";
+    words.forEach(function (word, index) {
+      var wrap = document.createElement("span");
+      wrap.className = "word";
+      var inner = document.createElement("span");
+      inner.className = "word-inner";
+      inner.style.setProperty("--w", index);
+      inner.textContent = word;
+      wrap.appendChild(inner);
+      element.appendChild(wrap);
+      if (index < words.length - 1) {
+        element.appendChild(document.createTextNode(" "));
+      }
+    });
+    element.dataset.split = "1";
+  }
+
+  if (heading && !reducedMotion()) {
+    splitHeading(heading);
+  }
+
+  var levelNum = document.getElementById("hero-level-num");
+  if (levelNum && !reducedMotion()) {
+    var levelFrames = ["07", "06", "05", "04"];
+    var levelFrame = 0;
+    levelNum.textContent = levelFrames[0];
+    var tickLevel = function () {
+      levelFrame += 1;
+      if (levelFrame >= levelFrames.length) return;
+      levelNum.textContent = levelFrames[levelFrame];
+      levelNum.classList.remove("tick");
+      void levelNum.offsetWidth;
+      levelNum.classList.add("tick");
+      if (levelFrame < levelFrames.length - 1) {
+        window.setTimeout(tickLevel, 110);
+      }
+    };
+    window.setTimeout(tickLevel, 120);
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var target = document.getElementById(button.dataset.target);
+      if (!target) return;
+
+      activate(button.dataset.floor);
+
+      spyLockedUntil = performance.now() + (reducedMotion() ? 0 : 750);
+      target.scrollIntoView({
+        behavior: reducedMotion() ? "auto" : "smooth",
+        block: "start"
+      });
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    var visible = {};
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          visible[entry.target.dataset.floorSection] = entry.isIntersecting;
+        });
+        if (performance.now() < spyLockedUntil) return;
+        var current = sections.filter(function (section) {
+          return visible[section.dataset.floorSection];
+        })[0];
+        if (current) activate(current.dataset.floorSection);
+      },
+      { rootMargin: "-45% 0px -54% 0px", threshold: 0 }
+    );
+    sections.forEach(function (section) {
+      observer.observe(section);
+    });
+  }
+
+  if (heroMedia && heroFrame && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    heroMedia.addEventListener("pointermove", function (event) {
+      if (reducedMotion()) return;
+      var rect = heroMedia.getBoundingClientRect();
+      var nx = (event.clientX - rect.left) / rect.width - 0.5;
+      var ny = (event.clientY - rect.top) / rect.height - 0.5;
+      heroFrame.style.setProperty("--px", nx.toFixed(3));
+      heroFrame.style.setProperty("--py", ny.toFixed(3));
+      heroFrame.classList.add("tilting");
+    });
+    heroMedia.addEventListener("pointerleave", function () {
+      heroFrame.style.setProperty("--px", "0");
+      heroFrame.style.setProperty("--py", "0");
+      heroFrame.classList.remove("tilting");
+    });
+  }
+
+  window.addEventListener("resize", moveCar);
+  window.addEventListener("load", moveCar);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(moveCar);
+  }
+  if (mobileQuery.addEventListener) {
+    mobileQuery.addEventListener("change", moveCar);
+  }
+
+  if (form && status) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      status.hidden = false;
+      window.setTimeout(function () {
+        status.textContent = "Nothing was sent. This is a demo website, so your details were not sent anywhere.";
+      }, 0);
+    });
+  }
+
+  requestAnimationFrame(function () {
+    activate(activeFloor);
+  });
+})();
+
+
+================================================================
+FILE: hero3d.js
+================================================================
+
+import * as THREE from "./vendor/three.module.min.js";
+
+const PAPER = 0xe9f0f3;
+const INK = 0x111c26;
+const SHAFT = 0x0a3859;
+const LAMP = 0xf0b135;
+const RULE = 0xb5bfc6;
+
+const frame = document.getElementById("hero-frame");
+if (frame) init();
+
+function init() {
+  const canvas = document.createElement("canvas");
+  canvas.className = "hero-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas: canvas,
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance"
+    });
+  } catch (error) {
+    return;
+  }
+
+  const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const isPhone = () => window.matchMedia("(max-width: 720px)").matches;
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPhone() ? 1.75 : 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(SHAFT);
+
+  const camera = new THREE.PerspectiveCamera(32, 0.7, 0.1, 40);
+  const CAM_Y = 1.9;
+  const LOOK_Y = 1.36;
+  const FIT_W = 3.55;
+  let baseZ = 9;
+  let camY = CAM_Y;
+  let lookY = LOOK_Y;
+
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+  /* ---------- Procedural textures, all built from theme colours ---------- */
+
+  function canvasTexture(w, h, draw) {
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d");
+    draw(ctx, w, h);
+    const texture = new THREE.CanvasTexture(c);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = maxAniso;
+    return texture;
+  }
+
+  function brushedTexture(vertical, strength) {
+    return canvasTexture(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = "#c6d1d8";
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 1500; i += 1) {
+        const lane = Math.random() * (vertical ? w : h);
+        const start = Math.random() * (vertical ? h : w);
+        const len = 180 + Math.random() * 520;
+        const light = Math.random() > 0.5;
+        ctx.strokeStyle = light
+          ? "rgba(233,240,243," + (0.015 + Math.random() * 0.06 * strength).toFixed(3) + ")"
+          : "rgba(17,28,38," + (0.01 + Math.random() * 0.04 * strength).toFixed(3) + ")";
+        ctx.lineWidth = 0.4 + Math.random() * 0.9;
+        ctx.beginPath();
+        if (vertical) {
+          ctx.moveTo(lane, start);
+          ctx.lineTo(lane + (Math.random() - 0.5) * 0.8, start + len);
+        } else {
+          ctx.moveTo(start, lane);
+          ctx.lineTo(start + len, lane + (Math.random() - 0.5) * 0.8);
+        }
+        ctx.stroke();
+      }
+    });
+  }
+
+  function floorTexture() {
+    const texture = canvasTexture(1024, 1024, (ctx, w, h) => {
+      const cols = 3;
+      const rows = 3;
+      const tw = w / cols;
+      const th = h / rows;
+      ctx.fillStyle = "#8b9ba6";
+      ctx.fillRect(0, 0, w, h);
+      const tones = ["#dfe7ea", "#d7e1e6", "#dce5e9", "#d3dee4", "#e1e9ec"];
+      for (let r = 0; r < rows; r += 1) {
+        for (let c = 0; c < cols; c += 1) {
+          const x = c * tw;
+          const y = r * th;
+          ctx.fillStyle = tones[(r * cols + c * 2) % tones.length];
+          ctx.fillRect(x + 5, y + 5, tw - 10, th - 10);
+          for (let i = 0; i < 26; i += 1) {
+            const px = x + 14 + Math.random() * (tw - 28);
+            const py = y + 14 + Math.random() * (th - 28);
+            const rad = 14 + Math.random() * 58;
+            const grad = ctx.createRadialGradient(px, py, 0, px, py, rad);
+            const light = Math.random() > 0.5;
+            grad.addColorStop(0, light ? "rgba(233,240,243,0.12)" : "rgba(17,28,38,0.06)");
+            grad.addColorStop(1, "rgba(17,28,38,0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(px, py, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          for (let i = 0; i < 180; i += 1) {
+            ctx.fillStyle = Math.random() > 0.5
+              ? "rgba(233,240,243,0.2)"
+              : "rgba(17,28,38,0.1)";
+            ctx.fillRect(
+              x + 8 + Math.random() * (tw - 16),
+              y + 8 + Math.random() * (th - 16),
+              1 + Math.random() * 1.8,
+              1 + Math.random() * 1.8
+            );
+          }
+        }
+      }
+    });
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(2.4, 2.4);
+    return texture;
+  }
+
+  const displayCanvas = document.createElement("canvas");
+  displayCanvas.width = 512;
+  displayCanvas.height = 192;
+  const displayCtx = displayCanvas.getContext("2d");
+  const displayTex = new THREE.CanvasTexture(displayCanvas);
+  displayTex.colorSpace = THREE.SRGBColorSpace;
+  displayTex.anisotropy = maxAniso;
+
+  function drawDisplay() {
+    displayCtx.fillStyle = "#0d1821";
+    displayCtx.fillRect(0, 0, 512, 192);
+    displayCtx.fillStyle = "rgba(240,177,53,0.07)";
+    for (let y = 10; y < 192; y += 8) {
+      displayCtx.fillRect(0, y, 512, 1);
+    }
+    displayCtx.fillStyle = "#f0b135";
+    displayCtx.font = '600 122px "Technor", "Public Sans", Arial, sans-serif';
+    displayCtx.textAlign = "center";
+    displayCtx.textBaseline = "middle";
+    displayCtx.fillText("04", 256, 98);
+    displayCtx.fillRect(26, 22, 54, 7);
+    displayCtx.fillRect(432, 22, 54, 7);
+    displayTex.needsUpdate = true;
+  }
+  drawDisplay();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawDisplay);
+  }
+
+  const steelTex = brushedTexture(true, 1.0);
+  steelTex.wrapS = steelTex.wrapT = THREE.RepeatWrapping;
+  const portalTex = brushedTexture(true, 0.28);
+  portalTex.wrapS = portalTex.wrapT = THREE.RepeatWrapping;
+  const doorFaceTex = brushedTexture(true, 1.3);
+  doorFaceTex.wrapS = doorFaceTex.wrapT = THREE.RepeatWrapping;
+  const panelTex = brushedTexture(false, 0.6);
+  panelTex.wrapS = panelTex.wrapT = THREE.RepeatWrapping;
+  const wallBrushTex = brushedTexture(true, 0.45);
+  wallBrushTex.wrapS = wallBrushTex.wrapT = THREE.RepeatWrapping;
+
+  /* ---------- Reflection environment for polished steel ---------- */
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(SHAFT);
+  const addEnvPanel = (color, mult, w, h, pos, rot) => {
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(color).multiplyScalar(mult),
+        side: THREE.DoubleSide
+      })
+    );
+    mesh.position.set(pos[0], pos[1], pos[2]);
+    if (rot) mesh.rotation.set(rot[0], rot[1], rot[2]);
+    envScene.add(mesh);
+  };
+  addEnvPanel(PAPER, 3.2, 3.4, 2.4, [-3.2, 2.2, 3.2], [0, Math.PI / 3, 0]);
+  addEnvPanel(PAPER, 1.7, 1.4, 4.4, [3.4, 1.5, 1.6], [0, -Math.PI / 2.4, 0]);
+  addEnvPanel(LAMP, 2.6, 1.5, 0.6, [0.5, 3.8, 0.8], [Math.PI / 2, 0, 0]);
+  addEnvPanel(LAMP, 1.9, 0.9, 2.4, [2.6, 0.6, -0.8], [0, -Math.PI / 2, 0]);
+  addEnvPanel(RULE, 1.0, 0.5, 4, [0, 0, 4.2], [0, Math.PI, 0]);
+  addEnvPanel(INK, 0.65, 8, 8, [0, -2.4, 0], [-Math.PI / 2, 0, 0]);
+  const envRT = pmrem.fromScene(envScene, 0.04);
+  scene.environment = envRT.texture;
+  scene.environmentIntensity = 0.95;
+  pmrem.dispose();
+  envScene.traverse((object) => {
+    if (object.isMesh) {
+      object.geometry.dispose();
+      object.material.dispose();
+    }
+  });
+
+  /* ---------- Lights ---------- */
+
+  const hemi = new THREE.HemisphereLight(PAPER, SHAFT, 0.72);
+  scene.add(hemi);
+
+  const key = new THREE.DirectionalLight(PAPER, 2.4);
+  key.position.set(-2.8, 4.4, 4.4);
+  key.target.position.set(0, 1.2, 0);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.left = -3.2;
+  key.shadow.camera.right = 3.2;
+  key.shadow.camera.top = 4.6;
+  key.shadow.camera.bottom = -1.8;
+  key.shadow.camera.near = 0.5;
+  key.shadow.camera.far = 14;
+  key.shadow.bias = -0.0005;
+  key.shadow.normalBias = 0.02;
+  scene.add(key, key.target);
+
+  const fill = new THREE.DirectionalLight(RULE, 0.9);
+  fill.position.set(3.4, 2.0, 3.4);
+  scene.add(fill);
+
+  const spill = new THREE.SpotLight(LAMP, 22, 9, 0.62, 0.9, 1.8);
+  spill.position.set(0, 3.9, 2.9);
+  spill.target.position.set(0, 0.05, 0.95);
+  scene.add(spill, spill.target);
+
+  /* ---------- Materials ---------- */
+
+  const std = (options) => new THREE.MeshStandardMaterial(options);
+
+  const doorMat = std({ map: steelTex, metalness: 0.88, roughness: 0.27, envMapIntensity: 1.25 });
+  const doorFaceMat = std({ map: doorFaceTex, metalness: 0.9, roughness: 0.22, envMapIntensity: 1.35 });
+  const portalMat = std({ map: portalTex, metalness: 0.82, roughness: 0.3, envMapIntensity: 1.1 });
+  const brightSteel = std({ color: PAPER, metalness: 0.92, roughness: 0.2, envMapIntensity: 1.35 });
+  const railSteel = std({ color: RULE, metalness: 0.85, roughness: 0.3, envMapIntensity: 1.05 });
+  const darkMetal = std({ color: INK, metalness: 0.6, roughness: 0.42, envMapIntensity: 0.75 });
+  const wallMat = std({ color: SHAFT, map: wallBrushTex, metalness: 0.28, roughness: 0.48, envMapIntensity: 0.55 });
+  const cabinSideMat = std({ map: wallBrushTex, color: INK, metalness: 0.55, roughness: 0.4, envMapIntensity: 0.75 });
+  const backMat = std({ map: panelTex, color: RULE, metalness: 0.76, roughness: 0.38, envMapIntensity: 0.8 });
+  const floorMat = std({ map: floorTexture(), roughness: 0.34, metalness: 0.1, envMapIntensity: 0.7 });
+  const cabinFloorMat = std({ color: SHAFT, metalness: 0.42, roughness: 0.28, envMapIntensity: 0.85 });
+  const trimMat = std({ color: RULE, metalness: 0.5, roughness: 0.5, envMapIntensity: 0.6 });
+  const flutedBlue = "#" + new THREE.Color(SHAFT).lerp(new THREE.Color(RULE), 0.3).getHexString();
+  const reedMat = std({ map: panelTex, color: flutedBlue, metalness: 0.55, roughness: 0.42, envMapIntensity: 0.55 });
+  const matMat = std({ color: INK, metalness: 0.0, roughness: 0.96, envMapIntensity: 0.2 });
+
+  const seamMat = std({ color: LAMP, emissive: LAMP, emissiveIntensity: 2.6, roughness: 0.4, metalness: 0.1 });
+  const headerLightMat = std({ color: LAMP, emissive: LAMP, emissiveIntensity: 2.0, roughness: 0.4, metalness: 0.1 });
+  const cabinLampMat = std({ color: LAMP, emissive: LAMP, emissiveIntensity: 3.0, roughness: 0.4, metalness: 0.1 });
+  const sconceMat = std({ color: LAMP, emissive: LAMP, emissiveIntensity: 1.8, roughness: 0.4, metalness: 0.1 });
+  const litButtonMat = std({ color: LAMP, emissive: LAMP, emissiveIntensity: 2.4, roughness: 0.4, metalness: 0.1 });
+  const dimButtonMat = std({ color: RULE, metalness: 0.55, roughness: 0.38, envMapIntensity: 0.9 });
+  const displayMat = new THREE.MeshBasicMaterial({ map: displayTex, toneMapped: false });
+
+  function box(w, h, d, mat, x, y, z) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    mesh.position.set(x, y, z);
+    return mesh;
+  }
+
+  /* ---------- Lobby floor and walls ---------- */
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 8), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(0, 0, 2.4);
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  function wallPlane(w, h, x, y, mat) {
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat || wallMat);
+    mesh.position.set(x, y, 0.06);
+    mesh.receiveShadow = true;
+    scene.add(mesh);
+    return mesh;
+  }
+  wallPlane(3.2, 6.4, -2.55, 3.0);
+  wallPlane(3.2, 6.4, 2.55, 3.0);
+  wallPlane(1.9, 3.8, 0, 4.5);
+
+  /* Wall panel grooves and baseboards */
+  scene.add(box(0.016, 5.6, 0.018, trimMat, -1.68, 2.9, 0.07));
+  scene.add(box(0.016, 5.6, 0.018, trimMat, 1.68, 2.9, 0.07));
+  scene.add(box(3.37, 0.014, 0.018, trimMat, 0, 3.52, 0.07));
+  scene.add(box(2.0, 0.12, 0.028, darkMetal, -2.19, 0.06, 0.078));
+  scene.add(box(2.0, 0.12, 0.028, darkMetal, 2.19, 0.06, 0.078));
+
+  /* ---------- Portal frame ---------- */
+
+  [-1, 1].forEach((side) => {
+    const jamb = box(0.2, 2.86, 0.28, portalMat, side * 1.05, 1.43, 0.03);
+    jamb.castShadow = true;
+    jamb.receiveShadow = true;
+    scene.add(jamb);
+
+    const jambEdge = box(0.03, 2.86, 0.045, brightSteel, side * 1.145, 1.43, 0.155);
+    scene.add(jambEdge);
+
+    const gasket = box(0.034, 2.6, 0.18, darkMetal, side * 0.962, 1.3, 0.0);
+    scene.add(gasket);
+  });
+
+  const header = box(2.5, 0.34, 0.28, portalMat, 0, 2.77, 0.03);
+  header.castShadow = true;
+  header.receiveShadow = true;
+  scene.add(header);
+  scene.add(box(2.58, 0.05, 0.31, darkMetal, 0, 2.965, 0.03));
+  scene.add(box(2.3, 0.032, 0.18, darkMetal, 0, 2.6, 0.0));
+  scene.add(box(0.56, 0.2, 0.035, darkMetal, 0, 2.78, 0.16));
+
+  const display = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.165), displayMat);
+  display.position.set(0, 2.78, 0.18);
+  scene.add(display);
+
+  scene.add(box(1.72, 0.018, 0.05, headerLightMat, 0, 2.592, 0.16));
+
+  const sill = box(2.02, 0.018, 0.28, brightSteel, 0, 0.009, 0.14);
+  sill.receiveShadow = true;
+  scene.add(sill);
+
+  /* ---------- Sliding doors ---------- */
+
+  const doorL = new THREE.Group();
+  const doorR = new THREE.Group();
+  scene.add(doorL, doorR);
+
+  function buildDoor(group, side) {
+    const panel = box(0.95, 2.58, 0.05, doorMat, 0, 0, 0);
+    panel.castShadow = true;
+    panel.receiveShadow = true;
+    group.add(panel);
+
+    group.add(box(0.82, 2.38, 0.006, darkMetal, 0, 0, 0.028));
+
+    const inset = box(0.795, 2.355, 0.012, doorFaceMat, 0, 0, 0.032);
+    inset.receiveShadow = true;
+    group.add(inset);
+
+    group.add(box(0.95, 0.1, 0.056, darkMetal, 0, -1.24, 0));
+    group.add(box(0.82, 0.012, 0.012, seamMat, 0, -1.185, 0.032));
+    group.add(box(0.012, 2.44, 0.014, seamMat, side < 0 ? 0.47 : -0.47, 0.02, 0.033));
+  }
+  buildDoor(doorL, -1);
+  buildDoor(doorR, 1);
+
+  /* ---------- Lift car interior ---------- */
+
+  [-0.635, 0, 0.635].forEach((x) => {
+    const panel = box(0.63, 2.56, 0.04, backMat, x, 1.3, -2.08);
+    panel.receiveShadow = true;
+    scene.add(panel);
+  });
+  scene.add(box(0.014, 2.56, 0.02, darkMetal, -0.318, 1.3, -2.055));
+  scene.add(box(0.014, 2.56, 0.02, darkMetal, 0.318, 1.3, -2.055));
+
+  [-0.95, 0.95].forEach((x) => {
+    const side = box(0.04, 2.56, 2.0, cabinSideMat, x, 1.3, -1.1);
+    side.receiveShadow = true;
+    scene.add(side);
+    scene.add(box(0.032, 2.56, 0.05, brightSteel, x * 0.977, 1.3, -0.12));
+  });
+
+  scene.add(box(1.9, 0.05, 2.0, cabinSideMat, 0, 2.605, -1.1));
+
+  const cabinFloor = box(1.88, 0.04, 2.0, cabinFloorMat, 0, 0.02, -1.03);
+  cabinFloor.receiveShadow = true;
+  scene.add(cabinFloor);
+
+  /* Warm cove lighting inside the car */
+  scene.add(box(1.56, 0.055, 0.045, cabinLampMat, 0, 2.48, -2.03));
+
+  /* Steel skirting */
+  scene.add(box(1.86, 0.07, 0.03, railSteel, 0, 0.085, -2.025));
+
+  /* Fluted feature wall across the back of the car */
+  const fluted = box(1.04, 2.3, 0.026, reedMat, 0, 1.285, -2.05);
+  fluted.receiveShadow = true;
+  scene.add(fluted);
+  for (let i = -5; i <= 5; i += 1) {
+    const rib = box(0.034, 2.24, 0.04, reedMat, i * 0.09, 1.285, -2.02);
+    rib.castShadow = true;
+    rib.receiveShadow = true;
+    scene.add(rib);
+  }
+  scene.add(box(1.1, 0.024, 0.04, brightSteel, 0, 2.43, -2.025));
+
+  /* Vertical lamp on the left of the back wall */
+  scene.add(box(0.085, 1.34, 0.034, darkMetal, -0.735, 1.42, -2.035));
+  scene.add(box(0.03, 1.22, 0.026, cabinLampMat, -0.735, 1.42, -2.012));
+
+  /* Floor mat */
+  scene.add(box(1.28, 0.012, 0.82, railSteel, 0, 0.046, -1.02));
+  const cabinMat = box(1.22, 0.016, 0.76, matMat, 0, 0.054, -1.02);
+  cabinMat.receiveShadow = true;
+  scene.add(cabinMat);
+
+  /* Handrail */
+  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.12, 20), brightSteel);
+  rail.rotation.z = Math.PI / 2;
+  rail.position.set(-0.14, 1.02, -1.965);
+  rail.castShadow = true;
+  scene.add(rail);
+  [-0.64, 0.36].forEach((x) => {
+    const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.038, 0.075, 16), darkMetal);
+    mount.rotation.x = Math.PI / 2;
+    mount.position.set(x, 1.02, -1.995);
+    scene.add(mount);
+  });
+
+  /* Cabin control panel */
+  const panelX = 0.72;
+  scene.add(box(0.24, 1.02, 0.032, railSteel, panelX, 1.32, -2.035));
+  scene.add(box(0.18, 0.92, 0.024, darkMetal, panelX, 1.32, -2.011));
+  const miniDisplay = new THREE.Mesh(new THREE.PlaneGeometry(0.135, 0.065), displayMat);
+  miniDisplay.position.set(panelX, 1.675, -1.996);
+  scene.add(miniDisplay);
+  const buttonGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.022, 24);
+  const ringGeo = new THREE.TorusGeometry(0.035, 0.006, 8, 24);
+  [1.065, 1.155, 1.245, 1.335, 1.425].forEach((y, index) => {
+    const button = new THREE.Mesh(buttonGeo, index === 4 ? litButtonMat : dimButtonMat);
+    button.rotation.x = Math.PI / 2;
+    button.position.set(panelX, y, -1.998);
+    scene.add(button);
+    const ring = new THREE.Mesh(ringGeo, brightSteel);
+    ring.position.set(panelX, y, -1.99);
+    scene.add(ring);
+  });
+
+  /* ---------- Exterior details ---------- */
+
+  const callPlate = box(0.17, 0.34, 0.022, darkMetal, 1.46, 1.3, 0.075);
+  scene.add(callPlate);
+  const callGeo = new THREE.CylinderGeometry(0.03, 0.03, 0.018, 28);
+  const callUp = new THREE.Mesh(callGeo, litButtonMat);
+  callUp.rotation.x = Math.PI / 2;
+  callUp.position.set(1.46, 1.385, 0.096);
+  scene.add(callUp);
+  const callDown = new THREE.Mesh(callGeo, dimButtonMat);
+  callDown.rotation.x = Math.PI / 2;
+  callDown.position.set(1.46, 1.24, 0.096);
+  scene.add(callDown);
+
+  scene.add(box(0.03, 0.58, 0.025, sconceMat, -1.46, 2.08, 0.08));
+  scene.add(box(0.09, 0.03, 0.04, darkMetal, -1.46, 2.385, 0.08));
+  scene.add(box(0.09, 0.03, 0.04, darkMetal, -1.46, 1.775, 0.08));
+
+  /* ---------- Interior and doorway lights ---------- */
+
+  const cabinWarm = new THREE.PointLight(LAMP, 0.5, 5.8, 2);
+  cabinWarm.position.set(-0.2, 2.1, -1.15);
+  scene.add(cabinWarm);
+
+  const cabinAccent = new THREE.PointLight(LAMP, 0, 3.0, 2);
+  cabinAccent.position.set(-0.55, 1.45, -1.45);
+  scene.add(cabinAccent);
+
+  const cabinSoft = new THREE.PointLight(PAPER, 0.2, 4.8, 2);
+  cabinSoft.position.set(0, 2.3, -0.3);
+  scene.add(cabinSoft);
+
+  const doorSpill = new THREE.PointLight(LAMP, 0.3, 3.6, 2);
+  doorSpill.position.set(0, 2.42, 0.5);
+  scene.add(doorSpill);
+
+  const sconceGlow = new THREE.PointLight(LAMP, 1.7, 2.8, 2);
+  sconceGlow.position.set(-1.46, 2.08, 0.45);
+  scene.add(sconceGlow);
+
+  /* ---------- Animation state ---------- */
+
+  const state = {
+    pointerX: 0,
+    pointerY: 0,
+    targetX: 0,
+    targetY: 0,
+    startAt: 0,
+    duration: 1750,
+    dirty: true
+  };
+
+  function updateScene(open, now) {
+    const slide = open * 0.99;
+    doorL.position.set(-0.475 - slide, 1.305, 0.012 - open * 0.125);
+    doorR.position.set(0.475 + slide, 1.305, 0.012 - open * 0.125);
+
+    const pulse = reduceQuery.matches ? 0 : Math.sin(now * 0.006) * 0.22 * (1 - open);
+    seamMat.emissiveIntensity = 0.35 + 2.6 * (1 - open) + pulse;
+    headerLightMat.emissiveIntensity = 1.2 + 1.5 * open;
+    cabinLampMat.emissiveIntensity = 0.5 + 1.7 * open;
+    cabinWarm.intensity = 0.4 + 3.1 * open;
+    cabinAccent.intensity = 0.5 * open;
+    cabinSoft.intensity = 0.15 + 0.9 * open;
+    doorSpill.intensity = 0.3 + 1.4 * open;
+    spill.intensity = 15 + 9 * open;
+  }
+
+  /* ---------- Controls, resize, loop ---------- */
+
+  if (finePointer.matches) {
+    frame.addEventListener("pointermove", (event) => {
+      if (reduceQuery.matches) return;
+      const rect = frame.getBoundingClientRect();
+      state.targetX = (event.clientX - rect.left) / rect.width - 0.5;
+      state.targetY = (event.clientY - rect.top) / rect.height - 0.5;
+    });
+    frame.addEventListener("pointerleave", () => {
+      state.targetX = 0;
+      state.targetY = 0;
+    });
+  }
+
+  function resize() {
+    const rect = frame.getBoundingClientRect();
+    const w = Math.round(rect.width);
+    const h = Math.round(rect.height);
+    if (w < 10 || h < 10) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPhone() ? 1.75 : 2));
+    renderer.setSize(w, h, false);
+    const aspect = w / h;
+    camera.aspect = aspect;
+    const phone = isPhone();
+    camY = phone ? 2.0 : CAM_Y;
+    lookY = phone ? 1.6 : LOOK_Y;
+    baseZ = ((phone ? 3.9 : FIT_W) / 2) / (Math.tan(THREE.MathUtils.degToRad(16)) * aspect);
+    camera.position.set(state.pointerX * 0.32, camY - state.pointerY * 0.16, baseZ);
+    camera.lookAt(0, lookY, 0);
+    camera.updateProjectionMatrix();
+    state.dirty = true;
+  }
+
+  if (window.ResizeObserver) {
+    let pending = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(resize);
+    });
+    observer.observe(frame);
+  }
+  window.addEventListener("resize", resize);
+
+  if (reduceQuery.addEventListener) {
+    reduceQuery.addEventListener("change", () => {
+      state.pointerX = 0;
+      state.pointerY = 0;
+      state.targetX = 0;
+      state.targetY = 0;
+      state.dirty = true;
+    });
+  }
+
+  let visible = true;
+  if ("IntersectionObserver" in window) {
+    const watcher = new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+    }, { threshold: 0.01 });
+    watcher.observe(frame);
+  }
+
+  frame.appendChild(canvas);
+  resize();
+  state.startAt = performance.now() + 450;
+  updateScene(reduceQuery.matches ? 1 : 0, performance.now());
+  renderer.render(scene, camera);
+  frame.classList.add("has-hero3d");
+
+  let last = performance.now();
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (!visible || document.hidden) {
+      last = now;
+      return;
+    }
+
+    const dt = Math.min(0.05, Math.max(0.0001, (now - last) / 1000));
+    last = now;
+    const reduced = reduceQuery.matches;
+
+    if (reduced && !state.dirty) {
+      return;
+    }
+
+    let open = 1;
+    if (!reduced) {
+      const t = Math.min(1, Math.max(0, (now - state.startAt) / state.duration));
+      open = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const ease = Math.min(1, dt * 6);
+      state.pointerX += (state.targetX - state.pointerX) * ease;
+      state.pointerY += (state.targetY - state.pointerY) * ease;
+    } else {
+      state.pointerX = 0;
+      state.pointerY = 0;
+    }
+
+    camera.position.set(state.pointerX * 0.32, camY - state.pointerY * 0.16, baseZ);
+    camera.lookAt(0, lookY, 0);
+
+    updateScene(open, now);
+    renderer.render(scene, camera);
+    state.dirty = false;
+  }
+
+  requestAnimationFrame(tick);
+}
+
+
+================================================================
+FILE: lift3d.js
+================================================================
+
+import * as THREE from "./vendor/three.module.min.js";
+
+const PAPER = 0xe9f0f3;
+const INK = 0x111c26;
+const SHAFT = 0x0a3859;
+const LAMP = 0xf0b135;
+const RULE = 0xb5bfc6;
+
+const WORLD_H = 800;
+const FOV = 26;
+const CAR_W = 46;
+const CAR_H = 64;
+const CAR_D = 34;
+const RAIL_X = 33;
+const SHEAVE_R = 26;
+
+const shaft = document.querySelector(".shaft");
+if (shaft) init();
+
+function init() {
+  const buttons = Array.from(shaft.querySelectorAll(".floor-btn"));
+  if (!buttons.length) return;
+
+  const floors = buttons.map((button) => button.dataset.floor);
+  const canvas = document.createElement("canvas");
+  canvas.className = "shaft-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas: canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance"
+    });
+  } catch (error) {
+    return;
+  }
+
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  shaft.prepend(canvas);
+  shaft.classList.add("has-3d");
+
+  const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobileQuery = window.matchMedia("(max-width: 720px)");
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(FOV, 0.19, 10, 5000);
+  const camZ = (WORLD_H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+  camera.position.set(0, 0, camZ);
+  camera.lookAt(0, 0, 0);
+
+  /* Small studio environment, built from the page colours, for steel reflections. */
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(SHAFT);
+  const envPanel = (color, mult, w, h, pos, rot) => {
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(color).multiplyScalar(mult),
+        side: THREE.DoubleSide
+      })
+    );
+    mesh.position.set(pos[0], pos[1], pos[2]);
+    if (rot) mesh.rotation.set(rot[0], rot[1], rot[2]);
+    envScene.add(mesh);
+  };
+  envPanel(PAPER, 2.6, 16, 10, [-9, 6, 4], [0, Math.PI / 3, 0]);
+  envPanel(PAPER, 1.5, 6, 18, [8, 4, 1], [0, -Math.PI / 2.4, 0]);
+  envPanel(LAMP, 2.2, 4, 3, [2, 10, -3], [Math.PI / 2.2, 0, 0]);
+  envPanel(RULE, 1.1, 3, 20, [0, 0, 9], [0, Math.PI, 0]);
+  envPanel(INK, 0.5, 24, 24, [0, -10, 0], [-Math.PI / 2, 0, 0]);
+  const envTarget = pmrem.fromScene(envScene, 0.06);
+  scene.environment = envTarget.texture;
+  scene.environmentIntensity = 0.85;
+  pmrem.dispose();
+  envScene.traverse((object) => {
+    if (object.isMesh) {
+      object.geometry.dispose();
+      object.material.dispose();
+    }
+  });
+
+  /* Lights */
+  const hemi = new THREE.HemisphereLight(PAPER, SHAFT, 1.35);
+  scene.add(hemi);
+
+  const key = new THREE.DirectionalLight(PAPER, 2.2);
+  key.position.set(-90, 180, 430);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.left = -150;
+  key.shadow.camera.right = 150;
+  key.shadow.camera.top = 450;
+  key.shadow.camera.bottom = -450;
+  key.shadow.camera.near = 100;
+  key.shadow.camera.far = 1400;
+  key.shadow.bias = -0.0006;
+  scene.add(key);
+
+  const rim = new THREE.DirectionalLight(RULE, 1.25);
+  rim.position.set(210, -40, 240);
+  scene.add(rim);
+
+  const frontFill = new THREE.DirectionalLight(PAPER, 0.55);
+  frontFill.position.set(20, 0, 500);
+  scene.add(frontFill);
+
+  /* Materials, all in theme colours */
+  const std = (options) => new THREE.MeshStandardMaterial(options);
+  const wallMat = std({ color: SHAFT, metalness: 0.2, roughness: 0.82, envMapIntensity: 0.4 });
+  const recessMat = std({ color: SHAFT, metalness: 0.3, roughness: 0.7, envMapIntensity: 0.5 });
+  const railMat = std({ color: RULE, metalness: 0.8, roughness: 0.32, envMapIntensity: 1.0 });
+  const brightSteel = std({ color: PAPER, metalness: 0.78, roughness: 0.26, envMapIntensity: 1.15 });
+  const doorSteel = std({ color: PAPER, metalness: 0.66, roughness: 0.36, envMapIntensity: 0.8 });
+  const carSteel = std({ color: RULE, metalness: 0.68, roughness: 0.34, envMapIntensity: 0.9 });
+  const darkMetal = std({ color: INK, metalness: 0.55, roughness: 0.46, envMapIntensity: 0.75 });
+  const ropeMat = std({ color: RULE, metalness: 0.9, roughness: 0.28, envMapIntensity: 1.05 });
+  const shelfMat = std({ color: RULE, metalness: 0.62, roughness: 0.4, envMapIntensity: 0.85 });
+
+  /* Back wall */
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), wallMat);
+  wall.position.set(0, 0, -80);
+  wall.receiveShadow = true;
+  scene.add(wall);
+
+  const lift = new THREE.Group();
+  scene.add(lift);
+
+  const recess = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), recessMat);
+  recess.position.z = -72;
+  recess.receiveShadow = true;
+  lift.add(recess);
+
+  /* Guide rails */
+  const railL = new THREE.Mesh(new THREE.BoxGeometry(4, 1, 10), railMat);
+  const railR = new THREE.Mesh(new THREE.BoxGeometry(4, 1, 10), railMat);
+  railL.castShadow = true;
+  railR.castShadow = true;
+  lift.add(railL, railR);
+
+  const grooveGeo = new THREE.BoxGeometry(1, 1, 2);
+  const grooveL = new THREE.Mesh(grooveGeo, brightSteel);
+  const grooveR = new THREE.Mesh(grooveGeo, brightSteel);
+  lift.add(grooveL, grooveR);
+
+  /* Floor landings with amber lamp strips */
+  const shelfGroups = [];
+  buttons.forEach(() => {
+    const group = new THREE.Group();
+
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(62, 4.5, 30), shelfMat);
+    shelf.position.set(0, -34.5, -45);
+    shelf.castShadow = true;
+    shelf.receiveShadow = true;
+    group.add(shelf);
+
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(62, 1.6, 2.2), railMat);
+    lip.position.set(0, -32, -31.2);
+    group.add(lip);
+
+    const connL = new THREE.Mesh(new THREE.BoxGeometry(4, 5, 28), darkMetal);
+    connL.position.set(-RAIL_X, -34.5, -17);
+    const connR = connL.clone();
+    connR.position.x = RAIL_X;
+    group.add(connL, connR);
+
+    const lampMat = std({
+      color: LAMP,
+      emissive: LAMP,
+      emissiveIntensity: 0.2,
+      roughness: 0.45,
+      metalness: 0.15
+    });
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(42, 3.4, 2.6), lampMat);
+    bar.position.set(0, -34, -29.4);
+    group.add(bar);
+
+    lift.add(group);
+    shelfGroups.push({ group: group, lampMat: lampMat, pulse: 0 });
+  });
+
+  /* Traction sheave and its support */
+  const sheave = new THREE.Group();
+  sheave.position.z = -4;
+  lift.add(sheave);
+
+  const wheel = new THREE.Mesh(new THREE.CylinderGeometry(SHEAVE_R, SHEAVE_R, 8, 56), brightSteel);
+  wheel.rotation.x = Math.PI / 2;
+  wheel.castShadow = true;
+  sheave.add(wheel);
+
+  const rimRing = new THREE.Mesh(new THREE.TorusGeometry(SHEAVE_R - 0.6, 2.2, 12, 64), railMat);
+  sheave.add(rimRing);
+
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 13, 24), darkMetal);
+  hub.rotation.x = Math.PI / 2;
+  hub.position.z = 1;
+  sheave.add(hub);
+
+  for (let k = 0; k < 3; k += 1) {
+    const spoke = new THREE.Mesh(new THREE.BoxGeometry(3.2, 46, 2.4), darkMetal);
+    spoke.position.z = 4.7;
+    spoke.rotation.z = (k * Math.PI) / 3;
+    sheave.add(spoke);
+  }
+
+  const support = new THREE.Group();
+  lift.add(support);
+
+  const supportBeam = new THREE.Mesh(new THREE.BoxGeometry(88, 9, 14), darkMetal);
+  supportBeam.position.set(0, 33, -18);
+  supportBeam.castShadow = true;
+  support.add(supportBeam);
+
+  for (let s = -1; s <= 1; s += 2) {
+    const bracket = new THREE.Mesh(new THREE.BoxGeometry(5, 30, 8), darkMetal);
+    bracket.position.set(s * 17, 14, -12);
+    bracket.castShadow = true;
+    support.add(bracket);
+  }
+
+  /* Lift car */
+  const carGroup = new THREE.Group();
+  lift.add(carGroup);
+
+  const carBody = new THREE.Group();
+  carBody.rotation.y = -0.13;
+  carGroup.add(carBody);
+
+  const body = new THREE.Mesh(new THREE.BoxGeometry(CAR_W, CAR_H, CAR_D), carSteel);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  carBody.add(body);
+
+  const roofCap = new THREE.Mesh(new THREE.BoxGeometry(CAR_W + 2, 5, CAR_D + 2), darkMetal);
+  roofCap.position.y = 31.5;
+  roofCap.castShadow = true;
+  carBody.add(roofCap);
+
+  const baseCap = new THREE.Mesh(new THREE.BoxGeometry(CAR_W + 2, 5, CAR_D + 2), darkMetal);
+  baseCap.position.y = -31.5;
+  baseCap.castShadow = true;
+  carBody.add(baseCap);
+
+  const cornerGeo = new THREE.BoxGeometry(3, 54, 3);
+  [
+    [-21, -16],
+    [-21, 16],
+    [21, -16],
+    [21, 16]
+  ].forEach((corner) => {
+    const strip = new THREE.Mesh(cornerGeo, darkMetal);
+    strip.position.set(corner[0], 0, corner[1]);
+    carBody.add(strip);
+  });
+
+  const doorPanel = new THREE.Mesh(new THREE.BoxGeometry(32, 46, 1.8), doorSteel);
+  doorPanel.position.set(0, -3, 17.5);
+  carBody.add(doorPanel);
+
+  const seam = new THREE.Mesh(new THREE.BoxGeometry(1.2, 46, 1), darkMetal);
+  seam.position.set(0, -3, 18.4);
+  carBody.add(seam);
+
+  const carLampMat = std({
+    color: LAMP,
+    emissive: LAMP,
+    emissiveIntensity: 2.2,
+    roughness: 0.35,
+    metalness: 0.1
+  });
+
+  const headerBar = new THREE.Mesh(new THREE.BoxGeometry(16, 3, 1.4), carLampMat);
+  headerBar.position.set(0, 25.5, 17.7);
+  carBody.add(headerBar);
+
+  for (let s = -1; s <= 1; s += 2) {
+    const dot = new THREE.Mesh(new THREE.BoxGeometry(1.8, 4, 1.6), carLampMat);
+    dot.position.set(s * 18, 12, 17.4);
+    carBody.add(dot);
+    const anchor = new THREE.Mesh(new THREE.BoxGeometry(5, 5, 7), darkMetal);
+    anchor.position.set(s * 12, 34.5, 0);
+    carBody.add(anchor);
+  }
+
+  const underBar = new THREE.Mesh(new THREE.BoxGeometry(30, 1.6, 2), carLampMat);
+  underBar.position.set(0, -33.6, 10);
+  carBody.add(underBar);
+
+  const carLight = new THREE.PointLight(LAMP, 750, 280, 2);
+  carLight.position.set(0, -4, 70);
+  carGroup.add(carLight);
+
+  /* Counterweight */
+  const cwGroup = new THREE.Group();
+  lift.add(cwGroup);
+
+  const cwBody = new THREE.Mesh(new THREE.BoxGeometry(12, 34, 14), darkMetal);
+  cwBody.castShadow = true;
+  cwGroup.add(cwBody);
+
+  const cwPlate = new THREE.Mesh(new THREE.BoxGeometry(8, 22, 1.6), railMat);
+  cwPlate.position.set(0, 0, 7.6);
+  cwGroup.add(cwPlate);
+
+  const cwStripeMat = std({
+    color: LAMP,
+    emissive: LAMP,
+    emissiveIntensity: 0.9,
+    roughness: 0.45,
+    metalness: 0.1
+  });
+  const cwStripe = new THREE.Mesh(new THREE.BoxGeometry(8, 1.6, 1.6), cwStripeMat);
+  cwStripe.position.set(0, 11, 8);
+  cwGroup.add(cwStripe);
+
+  /* Pit buffer */
+  const buffer = new THREE.Group();
+  lift.add(buffer);
+
+  const bufferBody = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 8.5, 18, 20), darkMetal);
+  bufferBody.castShadow = true;
+  buffer.add(bufferBody);
+
+  const bufferCap = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 9.5, 4, 20), railMat);
+  bufferCap.position.y = 9;
+  buffer.add(bufferCap);
+
+  /* Hoist ropes */
+  const ropeGeo = new THREE.CylinderGeometry(1, 1, 1, 8);
+  const makeRope = () => {
+    const rope = new THREE.Mesh(ropeGeo, ropeMat);
+    rope.frustumCulled = false;
+    lift.add(rope);
+    return rope;
+  };
+  const ropeL = makeRope();
+  const ropeR = makeRope();
+  const ropeC = makeRope();
+
+  /* Layout and animation state */
+  const state = {
+    active: "4",
+    carY: 0,
+    fromY: 0,
+    toY: 0,
+    startAt: 0,
+    duration: 0,
+    animating: false,
+    sheaveAngle: 0,
+    settleAt: 0
+  };
+  let floorYs = [];
+  let laneX = 0;
+  let visibleWidth = 0;
+  let sheaveY = 300;
+  let introTimer = 0;
+  let lastTime = performance.now();
+
+  const topVec = new THREE.Vector3();
+  const bottomVec = new THREE.Vector3();
+  const dirVec = new THREE.Vector3();
+  const upVec = new THREE.Vector3(0, 1, 0);
+
+  function placeRope(mesh, tx, ty, tz, bx, by, bz) {
+    topVec.set(tx, ty, tz);
+    bottomVec.set(bx, by, bz);
+    dirVec.subVectors(topVec, bottomVec);
+    const length = dirVec.length();
+    mesh.position.copy(topVec).add(bottomVec).multiplyScalar(0.5);
+    mesh.quaternion.setFromUnitVectors(upVec, dirVec.normalize());
+    mesh.scale.set(1.45, length, 1.45);
+  }
+
+  function updateCar(offset, now) {
+    if (!floorYs.length) return;
+    const lastIndex = floorYs.length - 1;
+    const cwY = floorYs[0] + floorYs[lastIndex] - state.carY;
+
+    carGroup.position.y = state.carY + offset;
+    cwGroup.position.set(20, cwY, -38);
+    sheave.rotation.z = state.sheaveAngle;
+    canvas.dataset.carY = state.carY.toFixed(1);
+
+    const carTop = state.carY + 36;
+    const leftTopY = sheaveY - Math.sqrt(SHEAVE_R * SHEAVE_R - 12 * 12);
+    placeRope(ropeL, -12, leftTopY, -4, -12, carTop, 0);
+    placeRope(ropeR, 12, leftTopY, -4, 12, carTop, 0);
+    const cwTopY = sheaveY - Math.sqrt(SHEAVE_R * SHEAVE_R - 20 * 20);
+    placeRope(ropeC, 20, cwTopY, -4, 20, cwY + 17, -38);
+
+    const activeIndex = floors.indexOf(state.active);
+    const quiet = reduceQuery.matches;
+    shelfGroups.forEach((shelf, index) => {
+      const base = index === activeIndex ? 2.4 : 0.5;
+      const breathe = index === activeIndex && !quiet
+        ? 0.18 * (0.5 + 0.5 * Math.sin(now * 0.0022))
+        : 0;
+      shelf.lampMat.emissiveIntensity = base + breathe + shelf.pulse * 3.8;
+    });
+  }
+
+  function layout() {
+    if (mobileQuery.matches) return;
+    const rect = shaft.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    if (w < 20 || h < 20) return;
+
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+
+    const unit = WORLD_H / h;
+    laneX = (w * 0.684 - w / 2) * unit;
+    visibleWidth = w * unit;
+
+    floorYs = buttons.map((button) => {
+      const br = button.getBoundingClientRect();
+      return (h / 2 - (br.top + br.height / 2 - rect.top)) * unit;
+    });
+
+    sheaveY = floorYs[0] + 100;
+    const topY = sheaveY + 48;
+    const bottomY = floorYs[floorYs.length - 1] - 92;
+    const railH = topY - bottomY;
+    const railCY = (topY + bottomY) / 2;
+
+    wall.scale.set(visibleWidth * 1.8, 900, 1);
+
+    lift.position.x = laneX;
+    recess.position.set(0, railCY, -72);
+    recess.scale.set(62, railH, 2);
+
+    railL.position.set(-RAIL_X, railCY, -4);
+    railR.position.set(RAIL_X, railCY, -4);
+    railL.scale.y = railH;
+    railR.scale.y = railH;
+    grooveL.position.set(-RAIL_X, railCY, 1.8);
+    grooveR.position.set(RAIL_X, railCY, 1.8);
+    grooveL.scale.y = railH;
+    grooveR.scale.y = railH;
+
+    shelfGroups.forEach((shelf, index) => {
+      shelf.group.position.y = floorYs[index];
+    });
+
+    sheave.position.y = sheaveY;
+    support.position.y = sheaveY;
+    buffer.position.set(0, floorYs[floorYs.length - 1] - 58, -10);
+
+    const activeIndex = Math.max(0, floors.indexOf(state.active));
+    if (state.animating) {
+      state.fromY = state.carY;
+      state.toY = floorYs[activeIndex];
+      state.startAt = performance.now();
+    } else {
+      state.carY = floorYs[activeIndex];
+    }
+
+    updateCar(0, performance.now());
+    renderer.render(scene, camera);
+  }
+
+  function moveTo(floor) {
+    window.clearTimeout(introTimer);
+    state.active = floor;
+    const index = floors.indexOf(floor);
+    if (index < 0 || !floorYs.length) return;
+    const targetY = floorYs[index];
+
+    if (reduceQuery.matches) {
+      state.carY = targetY;
+      state.animating = false;
+      state.settleAt = 0;
+      updateCar(0, performance.now());
+      renderer.render(scene, camera);
+      return;
+    }
+
+    const distance = Math.abs(targetY - state.carY);
+    if (distance < 0.5) {
+      state.animating = false;
+      return;
+    }
+    state.fromY = state.carY;
+    state.toY = targetY;
+    state.duration = Math.min(1500, Math.max(780, 560 + distance * 1.7));
+    state.startAt = performance.now();
+    state.animating = true;
+    state.settleAt = 0;
+  }
+
+  window.addEventListener("sthira:floor", (event) => {
+    const floor = event.detail && event.detail.floor;
+    if (floor) moveTo(floor);
+  });
+
+  if (window.ResizeObserver) {
+    let pending = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(layout);
+    });
+    observer.observe(shaft);
+  }
+  window.addEventListener("resize", layout);
+
+  if (reduceQuery.addEventListener) {
+    reduceQuery.addEventListener("change", () => {
+      if (reduceQuery.matches) {
+        state.animating = false;
+        state.settleAt = 0;
+        const index = floors.indexOf(state.active);
+        if (index >= 0) state.carY = floorYs[index];
+        updateCar(0, performance.now());
+      }
+    });
+  }
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (mobileQuery.matches || document.hidden || !floorYs.length) {
+      lastTime = now;
+      return;
+    }
+
+    const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    let offset = 0;
+
+    if (state.animating && now >= state.startAt) {
+      const t = Math.min(1, (now - state.startAt) / state.duration);
+      const eased = t < 0.5
+        ? 4 * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const previousY = state.carY;
+      const nextY = state.fromY + (state.toY - state.fromY) * eased;
+      state.carY = nextY;
+
+      if (nextY !== previousY) {
+        floorYs.forEach((fy, index) => {
+          if (previousY !== fy && (previousY - fy) * (nextY - fy) <= 0) {
+            shelfGroups[index].pulse = 1;
+          }
+        });
+        state.sheaveAngle += (nextY - previousY) / SHEAVE_R;
+      }
+
+      if (t >= 1) {
+        state.animating = false;
+        state.carY = state.toY;
+        state.settleAt = now;
+      }
+    } else if (!state.animating && state.settleAt && !reduceQuery.matches) {
+      const settle = (now - state.settleAt) / 300;
+      if (settle < 1) {
+        offset = Math.sin(settle * Math.PI * 2.4) * 2.4 * (1 - settle);
+      } else {
+        state.settleAt = 0;
+      }
+    }
+
+    shelfGroups.forEach((shelf) => {
+      if (shelf.pulse > 0) {
+        shelf.pulse *= Math.exp(-dt * 5.5);
+        if (shelf.pulse < 0.002) shelf.pulse = 0;
+      }
+    });
+
+    updateCar(offset, now);
+    renderer.render(scene, camera);
+  }
+
+  /* Start below the top floor on first load, then ride up to it. */
+  layout();
+  const pressed = buttons.find((button) => button.getAttribute("aria-pressed") === "true") || buttons[0];
+  state.active = pressed.dataset.floor;
+  const startIndex = Math.max(0, floors.indexOf(state.active));
+  if (!reduceQuery.matches && startIndex === 0 && floorYs.length > 1) {
+    state.carY = floorYs[1];
+    updateCar(0, performance.now());
+    renderer.render(scene, camera);
+    introTimer = window.setTimeout(() => moveTo(floors[0]), 650);
+  } else {
+    state.carY = floorYs[startIndex] || 0;
+    updateCar(0, performance.now());
+    renderer.render(scene, camera);
+  }
+
+  requestAnimationFrame(tick);
+}
