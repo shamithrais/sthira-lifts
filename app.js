@@ -1,13 +1,13 @@
 (function () {
   "use strict";
 
+  var root = document.documentElement;
+  var loader = document.getElementById("loader");
   var shaft = document.querySelector(".shaft");
   var car = document.getElementById("car");
-  var counterweight = document.getElementById("counterweight");
   var readout = document.getElementById("floor-readout");
   var heading = document.getElementById("hero-title");
-  var heroMedia = document.querySelector(".hero-media");
-  var heroFrame = document.querySelector(".hero-frame");
+  var levelNum = document.getElementById("hero-level-num");
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".floor-btn"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("[data-floor-section]"));
   var form = document.getElementById("inspection-form");
@@ -21,6 +21,70 @@
   function reducedMotion() {
     return motionQuery.matches;
   }
+
+  /* ---------- Loader: wait for the 3D scenes, then part the lift doors ---------- */
+
+  var LOADER_MIN = 550;
+  var LOADER_MAX = 6500;
+  var loaderStarted = performance.now();
+  var revealsDone = false;
+  var introStarted = false;
+  var sceneNeeds = {
+    hero: !!document.getElementById("hero-frame"),
+    shaft: !!shaft
+  };
+  var sceneReady = { hero: false, shaft: false };
+  var fontsDone = !(document.fonts && document.fonts.ready);
+
+  function scenesReady() {
+    if (!fontsDone) return false;
+    return Object.keys(sceneNeeds).every(function (name) {
+      return !sceneNeeds[name] || sceneReady[name];
+    });
+  }
+
+  function tryReveal() {
+    if (revealsDone) return;
+    if (!scenesReady()) return;
+    var elapsed = performance.now() - loaderStarted;
+    if (loader && elapsed < LOADER_MIN) {
+      window.setTimeout(tryReveal, LOADER_MIN - elapsed);
+      return;
+    }
+    startReveal();
+  }
+
+  function startReveal() {
+    if (revealsDone) return;
+    revealsDone = true;
+    window.__sthiraRevealed = true;
+    if (loader) loader.classList.add("is-opening");
+    root.classList.remove("is-loading");
+    root.classList.add("is-revealed");
+    startIntro();
+    window.dispatchEvent(new CustomEvent("sthira:reveal"));
+    window.setTimeout(function () {
+      if (loader) loader.classList.add("is-done");
+    }, 1250);
+  }
+
+  window.addEventListener("sthira:ready", function (event) {
+    var scene = event.detail && event.detail.scene;
+    if (scene && Object.prototype.hasOwnProperty.call(sceneReady, scene)) {
+      sceneReady[scene] = true;
+      tryReveal();
+    }
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      fontsDone = true;
+      tryReveal();
+    });
+  }
+
+  // Never leave a visitor behind the loader if something fails to load.
+  window.setTimeout(startReveal, LOADER_MAX);
 
   function markPressed(floor) {
     buttons.forEach(function (button) {
@@ -46,6 +110,10 @@
 
   function moveCar() {
     if (!shaft || !car) return;
+    if (!mobileQuery.matches) {
+      car.style.transform = "";
+      return;
+    }
     var activeButton = buttons.filter(function (button) {
       return button.dataset.floor === activeFloor;
     })[0];
@@ -53,25 +121,8 @@
 
     var shaftRect = shaft.getBoundingClientRect();
     var buttonRect = activeButton.getBoundingClientRect();
-
-    if (mobileQuery.matches) {
-      var x = buttonRect.left - shaftRect.left + buttonRect.width / 2 - car.offsetWidth / 2;
-      car.style.transform = "translateX(" + Math.round(x) + "px)";
-      return;
-    }
-
-    var centerY = buttonRect.top - shaftRect.top + buttonRect.height / 2;
-    var y = centerY - car.offsetHeight / 2;
-    car.style.transform = "translateY(" + Math.round(y) + "px)";
-
-    if (counterweight && buttons.length > 1) {
-      var first = buttons[0].getBoundingClientRect();
-      var last = buttons[buttons.length - 1].getBoundingClientRect();
-      var firstCenter = first.top - shaftRect.top + first.height / 2;
-      var lastCenter = last.top - shaftRect.top + last.height / 2;
-      var mirror = firstCenter + lastCenter - centerY;
-      counterweight.style.transform = "translateY(" + Math.round(mirror - counterweight.offsetHeight / 2) + "px)";
-    }
+    var x = buttonRect.left - shaftRect.left + buttonRect.width / 2 - car.offsetWidth / 2;
+    car.style.transform = "translateX(" + Math.round(x) + "px)";
   }
 
   function activate(floor) {
@@ -113,8 +164,10 @@
     splitHeading(heading);
   }
 
-  var levelNum = document.getElementById("hero-level-num");
-  if (levelNum && !reducedMotion()) {
+  function startIntro() {
+    if (introStarted) return;
+    introStarted = true;
+    if (!levelNum || reducedMotion()) return;
     var levelFrames = ["07", "06", "05", "04"];
     var levelFrame = 0;
     levelNum.textContent = levelFrames[0];
@@ -129,7 +182,7 @@
         window.setTimeout(tickLevel, 110);
       }
     };
-    window.setTimeout(tickLevel, 120);
+    window.setTimeout(tickLevel, 140);
   }
 
   buttons.forEach(function (button) {
@@ -164,23 +217,6 @@
     );
     sections.forEach(function (section) {
       observer.observe(section);
-    });
-  }
-
-  if (heroMedia && heroFrame && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    heroMedia.addEventListener("pointermove", function (event) {
-      if (reducedMotion()) return;
-      var rect = heroMedia.getBoundingClientRect();
-      var nx = (event.clientX - rect.left) / rect.width - 0.5;
-      var ny = (event.clientY - rect.top) / rect.height - 0.5;
-      heroFrame.style.setProperty("--px", nx.toFixed(3));
-      heroFrame.style.setProperty("--py", ny.toFixed(3));
-      heroFrame.classList.add("tilting");
-    });
-    heroMedia.addEventListener("pointerleave", function () {
-      heroFrame.style.setProperty("--px", "0");
-      heroFrame.style.setProperty("--py", "0");
-      heroFrame.classList.remove("tilting");
     });
   }
 

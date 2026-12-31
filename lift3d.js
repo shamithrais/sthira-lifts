@@ -17,9 +17,16 @@ const SHEAVE_R = 26;
 const shaft = document.querySelector(".shaft");
 if (shaft) init();
 
+function markReady() {
+  window.dispatchEvent(new CustomEvent("sthira:ready", { detail: { scene: "shaft" } }));
+}
+
 function init() {
   const buttons = Array.from(shaft.querySelectorAll(".floor-btn"));
-  if (!buttons.length) return;
+  if (!buttons.length) {
+    markReady();
+    return;
+  }
 
   const floors = buttons.map((button) => button.dataset.floor);
   const canvas = document.createElement("canvas");
@@ -35,6 +42,7 @@ function init() {
       powerPreference: "high-performance"
     });
   } catch (error) {
+    markReady();
     return;
   }
 
@@ -364,6 +372,8 @@ function init() {
   let visibleWidth = 0;
   let sheaveY = 300;
   let introTimer = 0;
+  let introStarted = false;
+  let hasRevealed = false;
   let lastTime = performance.now();
 
   const topVec = new THREE.Vector3();
@@ -502,7 +512,12 @@ function init() {
 
   window.addEventListener("sthira:floor", (event) => {
     const floor = event.detail && event.detail.floor;
-    if (floor) moveTo(floor);
+    if (!floor) return;
+    if (!hasRevealed) {
+      state.active = floor;
+      return;
+    }
+    moveTo(floor);
   });
 
   if (window.ResizeObserver) {
@@ -581,21 +596,39 @@ function init() {
     renderer.render(scene, camera);
   }
 
-  /* Start below the top floor on first load, then ride up to it. */
+  /* Start below the top floor on first load, then ride up once the loader opens. */
   layout();
   const pressed = buttons.find((button) => button.getAttribute("aria-pressed") === "true") || buttons[0];
   state.active = pressed.dataset.floor;
   const startIndex = Math.max(0, floors.indexOf(state.active));
-  if (!reduceQuery.matches && startIndex === 0 && floorYs.length > 1) {
+  const startsBelow = !reduceQuery.matches && startIndex === 0 && floorYs.length > 1;
+
+  if (startsBelow) {
     state.carY = floorYs[1];
     updateCar(0, performance.now());
     renderer.render(scene, camera);
-    introTimer = window.setTimeout(() => moveTo(floors[0]), 650);
   } else {
     state.carY = floorYs[startIndex] || 0;
     updateCar(0, performance.now());
     renderer.render(scene, camera);
   }
 
+  function beginIntro() {
+    if (introStarted) return;
+    introStarted = true;
+    hasRevealed = true;
+    if (startsBelow) {
+      introTimer = window.setTimeout(() => moveTo(state.active), 420);
+    }
+  }
+
+  if (window.__sthiraRevealed) {
+    beginIntro();
+  } else {
+    window.addEventListener("sthira:reveal", beginIntro, { once: true });
+    window.setTimeout(beginIntro, 6000);
+  }
+
+  markReady();
   requestAnimationFrame(tick);
 }

@@ -9,6 +9,10 @@ const RULE = 0xb5bfc6;
 const frame = document.getElementById("hero-frame");
 if (frame) init();
 
+function markReady() {
+  window.dispatchEvent(new CustomEvent("sthira:ready", { detail: { scene: "hero" } }));
+}
+
 function init() {
   const canvas = document.createElement("canvas");
   canvas.className = "hero-canvas";
@@ -23,6 +27,7 @@ function init() {
       powerPreference: "high-performance"
     });
   } catch (error) {
+    markReady();
     return;
   }
 
@@ -163,7 +168,100 @@ function init() {
   }
   drawDisplay();
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(drawDisplay);
+    document.fonts.ready.then(() => {
+      drawDisplay();
+      drawCop();
+    });
+  }
+
+  function woodGrainTexture() {
+    const texture = canvasTexture(256, 1024, (ctx, w, h) => {
+      const base = ctx.createLinearGradient(0, 0, w, 0);
+      base.addColorStop(0, "#8a572b");
+      base.addColorStop(0.5, "#ad7745");
+      base.addColorStop(1, "#845227");
+      ctx.fillStyle = base;
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 180; i += 1) {
+        const x = Math.random() * w;
+        const light = Math.random() > 0.48;
+        ctx.strokeStyle = light
+          ? "rgba(242, 200, 142," + (0.05 + Math.random() * 0.16).toFixed(3) + ")"
+          : "rgba(56, 28, 10," + (0.05 + Math.random() * 0.15).toFixed(3) + ")";
+        ctx.lineWidth = 0.6 + Math.random() * 2.4;
+        ctx.beginPath();
+        let px = x;
+        let py = -12;
+        ctx.moveTo(px, py);
+        while (py < h + 12) {
+          py += 40 + Math.random() * 90;
+          px = x + Math.sin(py * 0.006 + i) * (2 + Math.random() * 5);
+          ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+    });
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    return texture;
+  }
+
+  function stoneTexture() {
+    return canvasTexture(256, 512, (ctx, w, h) => {
+      ctx.fillStyle = "#ded5c2";
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 26; i += 1) {
+        const y = Math.random() * h;
+        ctx.strokeStyle = Math.random() > 0.5
+          ? "rgba(255, 250, 238, " + (0.1 + Math.random() * 0.22).toFixed(3) + ")"
+          : "rgba(160, 142, 116, " + (0.05 + Math.random() * 0.12).toFixed(3) + ")";
+        ctx.lineWidth = 1 + Math.random() * 5;
+        ctx.beginPath();
+        ctx.moveTo(-10, y);
+        ctx.bezierCurveTo(w * 0.3, y + (Math.random() - 0.5) * 34, w * 0.7, y + (Math.random() - 0.5) * 34, w + 10, y + (Math.random() - 0.5) * 18);
+        ctx.stroke();
+      }
+      for (let i = 0; i < 900; i += 1) {
+        ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,252,244,0.14)" : "rgba(130,112,90,0.07)";
+        ctx.fillRect(Math.random() * w, Math.random() * h, 1.2, 1.2);
+      }
+    });
+  }
+
+  function terrazzoTexture() {
+    return canvasTexture(1024, 1024, (ctx, w, h) => {
+      ctx.fillStyle = "#cfc6b2";
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 26; i += 1) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const rad = 120 + Math.random() * 220;
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, rad);
+        grad.addColorStop(0, Math.random() > 0.5 ? "rgba(243,237,223,0.22)" : "rgba(170,152,124,0.12)");
+        grad.addColorStop(1, "rgba(170,152,124,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+      }
+      const chipColours = ["#b88e5c", "#8c6a48", "#f0e9da", "#70787a", "#c9a26c", "#9c8a72", "#5d666b", "#e2c79b"];
+      for (let i = 0; i < 1500; i += 1) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const r = 1.6 + Math.random() * 5.2;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.random() * Math.PI);
+        ctx.globalAlpha = 0.45 + Math.random() * 0.45;
+        ctx.fillStyle = chipColours[Math.floor(Math.random() * chipColours.length)];
+        ctx.beginPath();
+        ctx.moveTo(-r, -r * 0.5);
+        ctx.lineTo(r * 0.7, -r * 0.8);
+        ctx.lineTo(r, r * 0.4);
+        ctx.lineTo(-r * 0.5, r * 0.9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    });
   }
 
   const steelTex = brushedTexture(true, 1.0);
@@ -172,10 +270,166 @@ function init() {
   portalTex.wrapS = portalTex.wrapT = THREE.RepeatWrapping;
   const doorFaceTex = brushedTexture(true, 1.3);
   doorFaceTex.wrapS = doorFaceTex.wrapT = THREE.RepeatWrapping;
-  const panelTex = brushedTexture(false, 0.6);
-  panelTex.wrapS = panelTex.wrapT = THREE.RepeatWrapping;
   const wallBrushTex = brushedTexture(true, 0.45);
   wallBrushTex.wrapS = wallBrushTex.wrapT = THREE.RepeatWrapping;
+
+  /* Car operating panel, drawn crisp on a canvas */
+  const copCanvas = document.createElement("canvas");
+  copCanvas.width = 256;
+  copCanvas.height = 832;
+  const copCtx = copCanvas.getContext("2d");
+  const copTex = new THREE.CanvasTexture(copCanvas);
+  copTex.colorSpace = THREE.SRGBColorSpace;
+  copTex.anisotropy = maxAniso;
+
+  function roundedPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+
+  function drawCop() {
+    const ctx = copCtx;
+    const w = 256;
+    const h = 832;
+    ctx.clearRect(0, 0, w, h);
+
+    const glass = ctx.createLinearGradient(0, 0, 0, h);
+    glass.addColorStop(0, "#152838");
+    glass.addColorStop(0.5, "#0c1823");
+    glass.addColorStop(1, "#08121b");
+    roundedPath(ctx, 3, 3, w - 6, h - 6, 26);
+    ctx.fillStyle = glass;
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#c8963f";
+    ctx.stroke();
+
+    roundedPath(ctx, 15, 15, w - 30, h - 30, 18);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(233,240,243,0.16)";
+    ctx.stroke();
+
+    roundedPath(ctx, 34, 32, w - 68, 88, 14);
+    ctx.fillStyle = "#050c13";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(240,177,53,0.5)";
+    ctx.stroke();
+    ctx.fillStyle = "#f0b135";
+    ctx.beginPath();
+    ctx.moveTo(84, 62);
+    ctx.lineTo(106, 96);
+    ctx.lineTo(62, 96);
+    ctx.closePath();
+    ctx.fill();
+    ctx.font = '600 54px "Technor", "Public Sans", Arial, sans-serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("4", 152, 79);
+
+    const paper = "rgba(233,240,243,0.92)";
+
+    function plainButton(cx, cy, draw) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 36, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(233,240,243,0.06)";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "rgba(233,240,243,0.78)";
+      ctx.stroke();
+      draw();
+    }
+
+    function litButton(cx, cy, text) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, 37, 0, Math.PI * 2);
+      ctx.fillStyle = "#f0b135";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(240,177,53,0.32)";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 45, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#111c26";
+      ctx.font = '600 38px "Technor", "Public Sans", Arial, sans-serif';
+      ctx.fillText(text, cx, cy + 1);
+    }
+
+    function digitButton(cx, cy, text) {
+      plainButton(cx, cy, () => {
+        ctx.fillStyle = paper;
+        ctx.font = '600 36px "Technor", "Public Sans", Arial, sans-serif';
+        ctx.fillText(text, cx, cy + 1);
+      });
+    }
+
+    function arrowButton(cx, cy, outward) {
+      plainButton(cx, cy, () => {
+        ctx.fillStyle = paper;
+        [-1, 1].forEach((dir) => {
+          const bx = cx + dir * 15;
+          ctx.beginPath();
+          if (outward) {
+            ctx.moveTo(bx + dir * 11, cy);
+            ctx.lineTo(bx - dir * 5, cy - 10);
+            ctx.lineTo(bx - dir * 5, cy + 10);
+          } else {
+            ctx.moveTo(bx - dir * 11, cy);
+            ctx.lineTo(bx + dir * 5, cy - 10);
+            ctx.lineTo(bx + dir * 5, cy + 10);
+          }
+          ctx.closePath();
+          ctx.fill();
+        });
+      });
+    }
+
+    function bellButton(cx, cy) {
+      plainButton(cx, cy, () => {
+        ctx.fillStyle = paper;
+        ctx.beginPath();
+        ctx.arc(cx, cy - 2, 12, Math.PI, 0);
+        ctx.lineTo(cx + 15, cy + 8);
+        ctx.lineTo(cx - 15, cy + 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy + 14, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    litButton(78, 206, "4");
+    digitButton(178, 206, "3");
+    digitButton(78, 314, "2");
+    digitButton(178, 314, "1");
+    digitButton(78, 422, "G");
+    arrowButton(178, 422, true);
+    arrowButton(78, 530, false);
+    bellButton(178, 530);
+
+    ctx.fillStyle = "rgba(240,177,53,0.55)";
+    ctx.fillRect(70, 618, w - 140, 2);
+    ctx.fillStyle = "rgba(233,240,243,0.55)";
+    ctx.font = '600 15px "Public Sans", Arial, sans-serif';
+    ctx.letterSpacing = "4px";
+    ctx.fillText("STHIRA LIFTS", w / 2 + 2, 656);
+    ctx.letterSpacing = "0px";
+
+    copTex.needsUpdate = true;
+  }
+  drawCop();
 
   /* ---------- Reflection environment for polished steel ---------- */
 
@@ -251,14 +505,22 @@ function init() {
   const railSteel = std({ color: RULE, metalness: 0.85, roughness: 0.3, envMapIntensity: 1.05 });
   const darkMetal = std({ color: INK, metalness: 0.6, roughness: 0.42, envMapIntensity: 0.75 });
   const wallMat = std({ color: SHAFT, map: wallBrushTex, metalness: 0.28, roughness: 0.48, envMapIntensity: 0.55 });
-  const cabinSideMat = std({ map: wallBrushTex, color: INK, metalness: 0.55, roughness: 0.4, envMapIntensity: 0.75 });
-  const backMat = std({ map: panelTex, color: RULE, metalness: 0.76, roughness: 0.38, envMapIntensity: 0.8 });
+  const cabinSideMat = std({
+    map: wallBrushTex,
+    color: new THREE.Color(SHAFT).lerp(new THREE.Color(PAPER), 0.24),
+    metalness: 0.3,
+    roughness: 0.36,
+    envMapIntensity: 0.7
+  });
+  const ceilingMat = std({ color: 0xf1e9da, metalness: 0.05, roughness: 0.6, envMapIntensity: 0.35 });
+  const stoneMat = std({ map: stoneTexture(), roughness: 0.66, metalness: 0.02, envMapIntensity: 0.3 });
+  const woodMat = std({ map: woodGrainTexture(), roughness: 0.46, metalness: 0.05, envMapIntensity: 0.5 });
+  const woodBackMat = std({ color: 0x2a1b10, roughness: 0.64, metalness: 0.08, envMapIntensity: 0.4 });
+  const brassMat = std({ color: 0xd9a13f, metalness: 0.9, roughness: 0.28, envMapIntensity: 1.25 });
   const floorMat = std({ map: floorTexture(), roughness: 0.34, metalness: 0.1, envMapIntensity: 0.7 });
-  const cabinFloorMat = std({ color: SHAFT, metalness: 0.42, roughness: 0.28, envMapIntensity: 0.85 });
+  const cabinFloorMat = std({ map: terrazzoTexture(), roughness: 0.3, metalness: 0.05, envMapIntensity: 0.6 });
   const trimMat = std({ color: RULE, metalness: 0.5, roughness: 0.5, envMapIntensity: 0.6 });
-  const flutedBlue = "#" + new THREE.Color(SHAFT).lerp(new THREE.Color(RULE), 0.3).getHexString();
-  const reedMat = std({ map: panelTex, color: flutedBlue, metalness: 0.55, roughness: 0.42, envMapIntensity: 0.55 });
-  const matMat = std({ color: INK, metalness: 0.0, roughness: 0.96, envMapIntensity: 0.2 });
+  const matMat = std({ color: 0x141d26, metalness: 0.0, roughness: 0.94, envMapIntensity: 0.15 });
 
   const seamMat = std({ color: LAMP, emissive: LAMP, emissiveIntensity: 2.6, roughness: 0.4, metalness: 0.1 });
   const headerLightMat = std({ color: LAMP, emissive: LAMP, emissiveIntensity: 2.0, roughness: 0.4, metalness: 0.1 });
@@ -267,6 +529,7 @@ function init() {
   const litButtonMat = std({ color: LAMP, emissive: LAMP, emissiveIntensity: 2.4, roughness: 0.4, metalness: 0.1 });
   const dimButtonMat = std({ color: RULE, metalness: 0.55, roughness: 0.38, envMapIntensity: 0.9 });
   const displayMat = new THREE.MeshBasicMaterial({ map: displayTex, toneMapped: false });
+  const copMat = new THREE.MeshBasicMaterial({ map: copTex, toneMapped: false });
 
   function box(w, h, d, mat, x, y, z) {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -360,85 +623,98 @@ function init() {
 
   /* ---------- Lift car interior ---------- */
 
-  [-0.635, 0, 0.635].forEach((x) => {
-    const panel = box(0.63, 2.56, 0.04, backMat, x, 1.3, -2.08);
-    panel.receiveShadow = true;
-    scene.add(panel);
-  });
-  scene.add(box(0.014, 2.56, 0.02, darkMetal, -0.318, 1.3, -2.055));
-  scene.add(box(0.014, 2.56, 0.02, darkMetal, 0.318, 1.3, -2.055));
-
+  // Car shell: navy lacquered side walls, warm ceiling
   [-0.95, 0.95].forEach((x) => {
     const side = box(0.04, 2.56, 2.0, cabinSideMat, x, 1.3, -1.1);
     side.receiveShadow = true;
     scene.add(side);
     scene.add(box(0.032, 2.56, 0.05, brightSteel, x * 0.977, 1.3, -0.12));
   });
+  scene.add(box(1.9, 0.05, 2.0, ceilingMat, 0, 2.605, -1.1));
 
-  scene.add(box(1.9, 0.05, 2.0, cabinSideMat, 0, 2.605, -1.1));
+  // Back wall: dark timber backing with warm stone flanks
+  scene.add(box(1.86, 2.56, 0.04, woodBackMat, 0, 1.3, -2.085));
+  [-0.735, 0.735].forEach((x) => {
+    const flank = box(0.39, 2.56, 0.032, stoneMat, x, 1.3, -2.066);
+    flank.receiveShadow = true;
+    scene.add(flank);
+  });
 
+  // Fluted walnut feature wall, framed in brass
+  const fluteGeo = new THREE.CylinderGeometry(0.0335, 0.0335, 2.34, 18);
+  for (let i = -7; i <= 7; i += 1) {
+    const reed = new THREE.Mesh(fluteGeo, woodMat);
+    reed.position.set(i * 0.0692, 1.3, -2.045);
+    scene.add(reed);
+  }
+  [-0.546, 0.546].forEach((x) => {
+    scene.add(box(0.018, 2.38, 0.05, brassMat, x, 1.3, -2.042));
+  });
+  scene.add(box(1.11, 0.026, 0.05, brassMat, 0, 2.475, -2.042));
+  scene.add(box(1.11, 0.12, 0.05, woodBackMat, 0, 0.07, -2.04));
+
+  // Warm cove light above the feature wall
+  scene.add(box(1.06, 0.026, 0.03, cabinLampMat, 0, 2.508, -2.03));
+
+  // Left flank: slim amber wall light
+  scene.add(box(0.07, 1.36, 0.03, darkMetal, -0.735, 1.42, -2.044));
+  scene.add(box(0.026, 1.26, 0.016, cabinLampMat, -0.735, 1.42, -2.026));
+  scene.add(box(0.1, 0.022, 0.036, brassMat, -0.735, 2.112, -2.04));
+  scene.add(box(0.1, 0.022, 0.036, brassMat, -0.735, 0.728, -2.04));
+
+  // Right flank: car operating panel
+  scene.add(box(0.206, 0.656, 0.018, darkMetal, 0.735, 1.38, -2.05));
+  const cop = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.65), copMat);
+  cop.position.set(0.735, 1.38, -2.04);
+  scene.add(cop);
+
+  // Cabin floor: terrazzo with a brass inlay border
   const cabinFloor = box(1.88, 0.04, 2.0, cabinFloorMat, 0, 0.02, -1.03);
   cabinFloor.receiveShadow = true;
   scene.add(cabinFloor);
-
-  /* Warm cove lighting inside the car */
-  scene.add(box(1.56, 0.055, 0.045, cabinLampMat, 0, 2.48, -2.03));
-
-  /* Steel skirting */
-  scene.add(box(1.86, 0.07, 0.03, railSteel, 0, 0.085, -2.025));
-
-  /* Fluted feature wall across the back of the car */
-  const fluted = box(1.04, 2.3, 0.026, reedMat, 0, 1.285, -2.05);
-  fluted.receiveShadow = true;
-  scene.add(fluted);
-  for (let i = -5; i <= 5; i += 1) {
-    const rib = box(0.034, 2.24, 0.04, reedMat, i * 0.09, 1.285, -2.02);
-    rib.castShadow = true;
-    rib.receiveShadow = true;
-    scene.add(rib);
-  }
-  scene.add(box(1.1, 0.024, 0.04, brightSteel, 0, 2.43, -2.025));
-
-  /* Vertical lamp on the left of the back wall */
-  scene.add(box(0.085, 1.34, 0.034, darkMetal, -0.735, 1.42, -2.035));
-  scene.add(box(0.03, 1.22, 0.026, cabinLampMat, -0.735, 1.42, -2.012));
-
-  /* Floor mat */
-  scene.add(box(1.28, 0.012, 0.82, railSteel, 0, 0.046, -1.02));
-  const cabinMat = box(1.22, 0.016, 0.76, matMat, 0, 0.054, -1.02);
-  cabinMat.receiveShadow = true;
-  scene.add(cabinMat);
-
-  /* Handrail */
-  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.12, 20), brightSteel);
-  rail.rotation.z = Math.PI / 2;
-  rail.position.set(-0.14, 1.02, -1.965);
-  rail.castShadow = true;
-  scene.add(rail);
-  [-0.64, 0.36].forEach((x) => {
-    const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.038, 0.075, 16), darkMetal);
-    mount.rotation.x = Math.PI / 2;
-    mount.position.set(x, 1.02, -1.995);
-    scene.add(mount);
+  [-0.86, 0.86].forEach((x) => {
+    scene.add(box(0.012, 0.005, 1.8, brassMat, x, 0.0425, -1.045));
+  });
+  [-0.13, -1.96].forEach((z) => {
+    scene.add(box(1.732, 0.005, 0.012, brassMat, 0, 0.0425, z));
   });
 
-  /* Cabin control panel */
-  const panelX = 0.72;
-  scene.add(box(0.24, 1.02, 0.032, railSteel, panelX, 1.32, -2.035));
-  scene.add(box(0.18, 0.92, 0.024, darkMetal, panelX, 1.32, -2.011));
-  const miniDisplay = new THREE.Mesh(new THREE.PlaneGeometry(0.135, 0.065), displayMat);
-  miniDisplay.position.set(panelX, 1.675, -1.996);
-  scene.add(miniDisplay);
-  const buttonGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.022, 24);
-  const ringGeo = new THREE.TorusGeometry(0.035, 0.006, 8, 24);
-  [1.065, 1.155, 1.245, 1.335, 1.425].forEach((y, index) => {
-    const button = new THREE.Mesh(buttonGeo, index === 4 ? litButtonMat : dimButtonMat);
-    button.rotation.x = Math.PI / 2;
-    button.position.set(panelX, y, -1.998);
-    scene.add(button);
-    const ring = new THREE.Mesh(ringGeo, brightSteel);
-    ring.position.set(panelX, y, -1.99);
-    scene.add(ring);
+  // Entry mat with a thin brass trim
+  const entryMat = box(1.06, 0.014, 0.7, matMat, 0, 0.047, -0.56);
+  entryMat.receiveShadow = true;
+  scene.add(entryMat);
+  [-0.538, 0.538].forEach((x) => {
+    scene.add(box(0.012, 0.009, 0.724, brassMat, x, 0.0455, -0.56));
+  });
+  [-0.198, -0.922].forEach((z) => {
+    scene.add(box(1.088, 0.009, 0.012, brassMat, 0, 0.0455, z));
+  });
+
+  // Skirting
+  scene.add(box(1.86, 0.06, 0.02, darkMetal, 0, 0.08, -2.062));
+  [-0.926, 0.926].forEach((x) => {
+    scene.add(box(0.016, 0.06, 1.92, darkMetal, x, 0.08, -1.04));
+  });
+
+  // Brushed steel handrails on both side walls
+  const railGeo = new THREE.CylinderGeometry(0.024, 0.024, 1.26, 24);
+  const armGeo = new THREE.CylinderGeometry(0.016, 0.016, 0.085, 16);
+  const roseGeo = new THREE.CylinderGeometry(0.034, 0.034, 0.012, 24);
+  [-1, 1].forEach((side) => {
+    const rail = new THREE.Mesh(railGeo, brightSteel);
+    rail.rotation.x = Math.PI / 2;
+    rail.position.set(side * 0.856, 1.02, -1.12);
+    scene.add(rail);
+    [-0.6, -1.64].forEach((z) => {
+      const arm = new THREE.Mesh(armGeo, brightSteel);
+      arm.rotation.z = Math.PI / 2;
+      arm.position.set(side * 0.886, 1.02, z);
+      scene.add(arm);
+      const rose = new THREE.Mesh(roseGeo, brassMat);
+      rose.rotation.z = Math.PI / 2;
+      rose.position.set(side * 0.924, 1.02, z);
+      scene.add(rose);
+    });
   });
 
   /* ---------- Exterior details ---------- */
@@ -461,17 +737,22 @@ function init() {
 
   /* ---------- Interior and doorway lights ---------- */
 
-  const cabinWarm = new THREE.PointLight(LAMP, 0.5, 5.8, 2);
-  cabinWarm.position.set(-0.2, 2.1, -1.15);
+  const cabinWarm = new THREE.PointLight(0xffd9aa, 0, 6.2, 2);
+  cabinWarm.position.set(0, 2.1, -0.95);
   scene.add(cabinWarm);
 
-  const cabinAccent = new THREE.PointLight(LAMP, 0, 3.0, 2);
-  cabinAccent.position.set(-0.55, 1.45, -1.45);
+  const cabinAccent = new THREE.PointLight(0xffc66f, 0, 2.8, 2);
+  cabinAccent.position.set(0, 1.62, -1.5);
   scene.add(cabinAccent);
 
-  const cabinSoft = new THREE.PointLight(PAPER, 0.2, 4.8, 2);
-  cabinSoft.position.set(0, 2.3, -0.3);
+  const cabinSoft = new THREE.PointLight(0xfff0dc, 0, 5.0, 2);
+  cabinSoft.position.set(0, 2.32, -0.35);
   scene.add(cabinSoft);
+
+  const cabinWash = new THREE.SpotLight(0xffe4c0, 0, 6.5, 1.0, 0.9, 1.4);
+  cabinWash.position.set(0.1, 2.52, -0.3);
+  cabinWash.target.position.set(0, 0.1, -1.15);
+  scene.add(cabinWash, cabinWash.target);
 
   const doorSpill = new THREE.PointLight(LAMP, 0.3, 3.6, 2);
   doorSpill.position.set(0, 2.42, 0.5);
@@ -488,7 +769,7 @@ function init() {
     pointerY: 0,
     targetX: 0,
     targetY: 0,
-    startAt: 0,
+    startAt: Infinity,
     duration: 1750,
     dirty: true
   };
@@ -501,10 +782,11 @@ function init() {
     const pulse = reduceQuery.matches ? 0 : Math.sin(now * 0.006) * 0.22 * (1 - open);
     seamMat.emissiveIntensity = 0.35 + 2.6 * (1 - open) + pulse;
     headerLightMat.emissiveIntensity = 1.2 + 1.5 * open;
-    cabinLampMat.emissiveIntensity = 0.5 + 1.7 * open;
-    cabinWarm.intensity = 0.4 + 3.1 * open;
-    cabinAccent.intensity = 0.5 * open;
-    cabinSoft.intensity = 0.15 + 0.9 * open;
+    cabinLampMat.emissiveIntensity = 0.6 + 2.6 * open;
+    cabinWarm.intensity = 4.8 * open;
+    cabinAccent.intensity = 2.0 * open;
+    cabinSoft.intensity = 1.9 * open;
+    cabinWash.intensity = 10.5 * open;
     doorSpill.intensity = 0.3 + 1.4 * open;
     spill.intensity = 15 + 9 * open;
   }
@@ -573,10 +855,23 @@ function init() {
 
   frame.appendChild(canvas);
   resize();
-  state.startAt = performance.now() + 450;
   updateScene(reduceQuery.matches ? 1 : 0, performance.now());
   renderer.render(scene, camera);
   frame.classList.add("has-hero3d");
+
+  let revealed = false;
+  function beginReveal() {
+    if (revealed) return;
+    revealed = true;
+    state.startAt = performance.now() + 140;
+  }
+  if (window.__sthiraRevealed) {
+    beginReveal();
+  } else {
+    window.addEventListener("sthira:reveal", beginReveal, { once: true });
+    window.setTimeout(beginReveal, 6000);
+  }
+  markReady();
 
   let last = performance.now();
 

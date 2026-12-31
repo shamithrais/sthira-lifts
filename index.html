@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,13 +11,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=technor@600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <noscript>
+    <style>
+      html.is-loading, html.is-loading body { overflow: auto; }
+      .loader { display: none; }
+    </style>
+  </noscript>
 </head>
 <body>
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading Sthira Lifts">
+    <span class="loader-door loader-door--left" aria-hidden="true"></span>
+    <span class="loader-door loader-door--right" aria-hidden="true"></span>
+    <span class="loader-mark" aria-hidden="true">
+      <span class="loader-brand">Sthira Lifts</span>
+      <span class="loader-track"><span class="loader-bar"></span></span>
+    </span>
+  </div>
+
   <aside class="shaft" aria-label="Floor panel">
     <output class="floor-readout" id="floor-readout" aria-hidden="true">4</output>
-    <span class="track" aria-hidden="true"></span>
-    <span class="counterweight" id="counterweight" aria-hidden="true"></span>
     <span class="car" id="car" aria-hidden="true"></span>
     <nav class="panel" aria-label="Floors">
       <button type="button" class="floor-btn" data-floor="4" data-target="floor-4" aria-label="Floor 4, home" aria-pressed="true">4</button>
@@ -52,9 +65,7 @@
           <span class="hero-scroll" aria-hidden="true"></span>
         </div>
         <figure class="hero-media">
-          <div class="hero-frame" id="hero-frame" role="img" aria-label="A polished steel lift opens onto a warmly lit car with an amber floor display.">
-            <img class="hero-poster" src="assets/hero.webp" width="800" height="1000" alt="">
-          </div>
+          <div class="hero-frame" id="hero-frame" role="img" aria-label="A polished steel lift opens onto a warmly lit car with an amber floor display."></div>
           <span class="hero-level" aria-hidden="true">
             <span class="hero-level-bar"></span>
             <span class="hero-level-num" id="hero-level-num">04</span>
@@ -173,8 +184,8 @@
     </div>
   </footer>
 
-  <script src="app.js?v=9"></script>
-  <script type="module" src="lift3d.js?v=9"></script>
-  <script type="module" src="hero3d.js?v=9"></script>
+  <script src="app.js?v=10"></script>
+  <script type="module" src="lift3d.js?v=10"></script>
+  <script type="module" src="hero3d.js?v=10"></script>
 </body>
 </html>

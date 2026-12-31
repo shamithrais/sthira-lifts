@@ -85,6 +85,137 @@ input {
   color: var(--color-ink);
 }
 
+/* Loader: closed lift doors that slide apart to reveal the page */
+
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.loader.is-opening {
+  pointer-events: none;
+}
+
+.loader.is-done {
+  display: none;
+}
+
+.loader-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    linear-gradient(180deg, rgba(233, 240, 243, 0.07) 0%, rgba(233, 240, 243, 0) 30%),
+    var(--color-shaft);
+  transition: transform 980ms cubic-bezier(0.76, 0, 0.24, 1) 130ms;
+  will-change: transform;
+}
+
+.loader-door::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(6, 22, 38, 0.9);
+  transition: background-color 260ms ease 130ms;
+}
+
+.loader-door--left {
+  left: 0;
+}
+
+.loader-door--left::after {
+  right: 0;
+}
+
+.loader-door--right {
+  right: 0;
+}
+
+.loader-door--right::after {
+  left: 0;
+}
+
+.loader-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transform: translate(-50%, -50%);
+  transition: opacity 190ms ease 40ms, transform 190ms ease 40ms;
+}
+
+.loader-brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--color-paper);
+}
+
+.loader-track {
+  position: relative;
+  display: block;
+  width: 76px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(233, 240, 243, 0.2);
+}
+
+.loader-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  border-radius: 2px;
+  background: var(--color-lamp);
+  animation: loader-scan 1100ms cubic-bezier(0.45, 0, 0.35, 1) infinite;
+}
+
+@keyframes loader-scan {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
+html.is-revealed .loader-mark {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% - 10px));
+}
+
+.loader.is-opening .loader-door--left {
+  transform: translateX(-101%);
+}
+
+.loader.is-opening .loader-door--right {
+  transform: translateX(101%);
+}
+
+.loader.is-opening .loader-door::after {
+  background: var(--color-lamp);
+}
+
 /* Shaft and floor panel */
 
 .shaft {
@@ -131,51 +262,6 @@ input {
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-.track {
-  position: absolute;
-  top: 96px;
-  right: 22px;
-  bottom: 24px;
-  width: 2px;
-  background: var(--color-rule);
-}
-
-.track::before,
-.track::after {
-  content: "";
-  position: absolute;
-  left: -4px;
-  width: 10px;
-  height: 2px;
-  background: var(--color-rule);
-}
-
-.track::before {
-  top: 0;
-}
-
-.track::after {
-  bottom: 0;
-}
-
-.counterweight {
-  display: none;
-}
-
-.car {
-  position: absolute;
-  top: 0;
-  right: 12px;
-  z-index: 1;
-  width: 22px;
-  height: 36px;
-  background: var(--color-paper);
-  border-radius: 1px;
-  transform: translateY(0);
-  transition: transform 600ms ease-in-out;
-  will-change: transform;
 }
 
 .panel {
@@ -590,30 +676,13 @@ input {
 }
 
 .hero-frame {
-  --px: 0;
-  --py: 0;
   position: absolute;
   inset: 0;
   overflow: hidden;
   border-radius: 2px 0 0 2px;
-  background: var(--color-shaft);
-}
-
-.hero-frame .hero-poster {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 68% 50%;
-  transform: translate3d(calc(var(--px) * -16px), calc(var(--py) * -16px), 0) scale(1.06);
-  transition: transform 650ms var(--ease-out);
-}
-
-.hero-frame:hover .hero-poster {
-  transform: translate3d(calc(var(--px) * -16px), calc(var(--py) * -16px), 0) scale(1.095);
-}
-
-.hero-frame.tilting .hero-poster {
-  transition: transform 120ms linear;
+  background:
+    radial-gradient(110% 70% at 50% 36%, oklch(36% 0.07 245) 0%, var(--color-shaft) 64%),
+    var(--color-shaft);
 }
 
 .hero-canvas {
@@ -623,10 +692,6 @@ input {
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-.hero-frame.has-hero3d .hero-poster {
-  display: none;
 }
 
 .hero-frame::after {
@@ -986,32 +1051,6 @@ tbody tr:hover th::before {
   outline-color: var(--color-lamp);
 }
 
-/* Counterweight on desktop */
-
-@media (min-width: 721px) {
-  .counterweight {
-    position: absolute;
-    top: 0;
-    right: 12px;
-    z-index: 1;
-    display: block;
-    width: 22px;
-    height: 26px;
-    border: 2px solid var(--color-rule);
-    border-radius: 1px;
-    background: var(--color-shaft);
-    transform: translateY(0);
-    transition: transform 600ms ease-in-out;
-    will-change: transform;
-  }
-
-  .shaft.has-3d .track,
-  .shaft.has-3d .car,
-  .shaft.has-3d .counterweight {
-    display: none;
-  }
-}
-
 /* Tablet and narrow desktop */
 
 @media (max-width: 960px) {
@@ -1093,20 +1132,22 @@ tbody tr:hover th::before {
     background: var(--color-shaft);
   }
 
-  .floor-readout,
-  .track,
-  .counterweight {
+  .floor-readout {
     display: none;
   }
 
   .car {
+    position: absolute;
     top: 0;
-    right: auto;
     left: 0;
+    z-index: 1;
     width: 34px;
     height: 4px;
-    border-radius: 0;
+    border-radius: 0 0 2px 2px;
+    background: var(--color-paper);
     transform: translateX(0);
+    transition: transform 600ms ease-in-out;
+    will-change: transform;
   }
 
   .panel {
@@ -1405,20 +1446,20 @@ tbody tr:hover th::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .word-inner {
+  html.is-revealed .word-inner {
     animation: word-up 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(260ms + var(--w, 0) * 62ms);
   }
 
-  .hero-sentence {
+  html.is-revealed .hero-sentence {
     animation: rise-in 800ms cubic-bezier(0.16, 1, 0.3, 1) 720ms both;
   }
 
-  .hero-actions {
+  html.is-revealed .hero-actions {
     animation: rise-in 800ms cubic-bezier(0.16, 1, 0.3, 1) 840ms both;
   }
 
-  .hero-scroll::after {
+  html.is-revealed .hero-scroll::after {
     animation: scroll-cue 2200ms cubic-bezier(0.65, 0, 0.35, 1) 1700ms infinite;
   }
 
@@ -1472,11 +1513,23 @@ tbody tr:hover th::before {
   .hero-scroll {
     display: none;
   }
+}
 
-  .hero-frame,
-  .hero-frame .hero-poster,
-  .hero-frame:hover .hero-poster {
-    transform: none;
+@media (prefers-reduced-motion: reduce) {
+  .loader-mark {
+    display: none;
+  }
+
+  .loader-door {
+    transition: none;
+  }
+
+  .loader-bar {
+    width: 100%;
+    animation: none;
+  }
+
+  .loader-door::after {
     transition: none;
   }
 }

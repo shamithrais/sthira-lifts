@@ -17,9 +17,9 @@ The fonts load from Fontshare and Google Fonts.
 
 ## Files
 
-- `index.html` - page markup
-- `styles.css` - layout, theme, motion, and phone styles
-- `app.js` - floor buttons, scroll spy, form status, hero counter
+- `index.html` - page markup and the door-reveal loader
+- `styles.css` - layout, theme, loader, motion, and phone styles
+- `app.js` - loader timing, floor buttons, scroll spy, form status, hero counter
 - `hero3d.js` - hero 3D lift scene (Three.js)
 - `lift3d.js` - left shaft 3D lift scene (Three.js)
 - `assets/` - photos (WebP)
