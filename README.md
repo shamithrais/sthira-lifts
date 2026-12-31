@@ -27,6 +27,10 @@ Instead of a menu, the site is a four-storey building. Each floor is a section, 
 | **1** | Breakdowns | The emergency number and three things to do if someone is stuck |
 | **G** | Book an inspection | A short form to request a site visit |
 
+Pick floor **3** and the shaft car rides down to meet you, the button lights up, and the readout follows.
+
+![Floor 3 — the shaft car at the third floor with the 3 button lit and the New lifts section on the right](docs/services.webp)
+
 ## Highlights
 
 - **Two real-time 3D scenes, drawn with Three.js**
